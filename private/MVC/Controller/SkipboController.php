@@ -37,6 +37,7 @@ class SkipboController extends BaseController
 
     public function mainScriptAction()
     {
+        print self::VIEW_PATH . 'mainScript/main.js';
         include self::VIEW_PATH . 'mainScript/main.js';
     }
 
