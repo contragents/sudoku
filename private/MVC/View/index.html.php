@@ -40,7 +40,7 @@ use BaseController as BC;
     <!-- TG web -->
     <script src="js/t-web-app.js"></script>
     
-    <script src="js/phaser_3.87/phaser.min.js"></script>
+    <script src="js/phaser_390/phaser.min.js"></script>
 
     <!-- JS dependencies -->
     <script src="js/jquery_1.12.4/jquery.min.js"></script>
