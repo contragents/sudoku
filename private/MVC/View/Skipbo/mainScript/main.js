@@ -27,20 +27,38 @@ var UIScene = new Phaser.Class({
 
 //<?php include('globalFunctions.js.php')?>
 
-/*
+// Патч Phaser для svg без размеров
 (function () {
-    const origSvg = Phaser.Loader.LoaderPlugin.prototype.svg;
-    Phaser.Loader.LoaderPlugin.prototype.svg = function (key, url, svgConfig, xhrSettings) {
-        if (!svgConfig) {
-            svgConfig = { scale: 1 };
-        }
-        return origSvg.call(this, key, url, svgConfig, xhrSettings);
+    Phaser.Loader.LoaderPlugin.prototype.svg = function (key, url, svgConfig) {
+        fetch(url)
+            .then(r => r.text())
+            .then(svgText => {
+                const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+                const svgEl = doc.documentElement;
+                const vb = (svgEl.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+                const w = (svgConfig && svgConfig.width) || parseFloat(svgEl.getAttribute('width')) || vb[2] || 300;
+                const h = (svgConfig && svgConfig.height) || parseFloat(svgEl.getAttribute('height')) || vb[3] || 300;
+
+                svgEl.setAttribute('width', w);
+                svgEl.setAttribute('height', h);
+
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    if (this.textureManager.exists(key)) {
+                        this.textureManager.remove(key);
+                    }
+                    this.textureManager.addCanvas(key, canvas);
+                };
+                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svgEl));
+            });
+        return this;
     };
 })();
-*/
 
-// Патч Phaser для svg без размеров
-config.type = Phaser.CANVAS;
 var game = new Phaser.Game(config);
 
 document.body.style.backgroundImage = screenOrient === HOR ? "url('img/back_gorizont_SB_v8.svg')" : "url('img/back2.svg')";
