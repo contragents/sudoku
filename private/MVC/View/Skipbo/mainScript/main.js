@@ -28,34 +28,21 @@ var UIScene = new Phaser.Class({
 //<?php include('globalFunctions.js.php')?>
 
 // Патч Phaser для svg без размеров
+// Вставить строго ПОСЛЕ подключения phaser.min.js, но ДО new Phaser.Game(config)
 (function () {
-    Phaser.Loader.LoaderPlugin.prototype.svg = function (key, url, svgConfig) {
-        fetch(url)
-            .then(r => r.text())
-            .then(svgText => {
-                const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-                const svgEl = doc.documentElement;
-                const vb = (svgEl.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
-                const w = (svgConfig && svgConfig.width) || parseFloat(svgEl.getAttribute('width')) || vb[2] || 300;
-                const h = (svgConfig && svgConfig.height) || parseFloat(svgEl.getAttribute('height')) || vb[3] || 300;
-
-                svgEl.setAttribute('width', w);
-                svgEl.setAttribute('height', h);
-
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    if (this.textureManager.exists(key)) {
-                        this.textureManager.remove(key);
-                    }
-                    this.textureManager.addCanvas(key, canvas);
-                };
-                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svgEl));
-            });
-        return this;
+    const origAddImage = Phaser.Textures.TextureManager.prototype.addImage;
+    Phaser.Textures.TextureManager.prototype.addImage = function (key, source, dataSource) {
+        if (source && source.tagName === 'IMG' && source.src && (source.src.includes('svg') || source.src.startsWith('blob:'))) {
+            const w = source.naturalWidth || source.width || 300;
+            const h = source.naturalHeight || source.height || 300;
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(source, 0, 0, w, h);
+            return this.addCanvas(key, canvas);
+        }
+        return origAddImage.call(this, key, source, dataSource);
     };
 })();
 
