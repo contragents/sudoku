@@ -2,8 +2,10 @@
 
 use classes\Config;
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+const DOMAIN_CONTROLLERS = [
+    'sudoku.5-5.su' => SudokuController::class,
+    'skipbo.5-5.su' => SkipboController::class,
+];
 
 include_once __DIR__ . '/autoload.php';
 
@@ -13,6 +15,9 @@ if (Config::isDev()) {
     error_reporting(E_ALL);
     ini_set('display_errors', 1);
 }
+
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$defaultController = DOMAIN_CONTROLLERS[$host] ?? BaseController::DEFAULT_CONTROLLER;
 
 $path = parse_url($_SERVER['REQUEST_URI'])['path'];
 $pathParts = explode('/', $path);
@@ -27,7 +32,8 @@ if (strpos($pathParts[1], 'ndex.php')) {
 
 $controller = ($pathParts[1] ?? false)
     ? (ucfirst($pathParts[1]) . 'Controller')
-    : BaseController::DEFAULT_CONTROLLER;
+    : $defaultController;
+
 $action = ($pathParts[2] ?? '') ?: $controller::DEFAULT_ACTION;
 $subAction = $pathParts[3] ?? '';
 
