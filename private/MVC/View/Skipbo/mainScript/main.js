@@ -27,6 +27,17 @@ var UIScene = new Phaser.Class({
 
 //<?php include('globalFunctions.js.php')?>
 
+// Патч Phaser для svg без размеров
+(function () {
+    const origSvg = Phaser.Loader.LoaderPlugin.prototype.svg;
+    Phaser.Loader.LoaderPlugin.prototype.svg = function (key, url, svgConfig, xhrSettings) {
+        if (!svgConfig) {
+            svgConfig = { scale: 1 };
+        }
+        return origSvg.call(this, key, url, svgConfig, xhrSettings);
+    };
+})();
+
 var game = new Phaser.Game(config);
 
 document.body.style.backgroundImage = screenOrient === HOR ? "url('img/back_gorizont_SB_v8.svg')" : "url('img/back2.svg')";
