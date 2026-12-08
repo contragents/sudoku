@@ -35,12 +35,6 @@ class SkipboController extends BaseController
         parent::__construct($action, $request);
     }
 
-    public function mainScriptAction()
-    {
-        print self::VIEW_PATH . 'mainScript/main.js';
-        include self::VIEW_PATH . 'mainScript/main.js';
-    }
-
     public function Run()
     {
         // Load Game only for main Actions
