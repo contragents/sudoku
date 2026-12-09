@@ -1,6 +1,6 @@
 # AGENTS
 
-This repository expects concise, maintainable work from all autonomous agents. Before making design or code changes, read the project model rules:
+This repository expects concise, maintainable work from all autonomous agents. Before making design or code changes, read the project rules:
 
 Текущая папка - фронтэнд игры Skipbo. Все ссылки указываются относительно данной папки. Корень проекта (общий для нескольких игр) находится на 4 уровня выше - cd ../../../..
 - Как собирается js-файл для фронтэнда: 
