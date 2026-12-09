@@ -16,7 +16,7 @@ class DeskSkipbo extends Desk
 
     /** @var array[] $desk Кучки карт №№1..4 - карты от 1 до 12, SKIPBO (1001-1012) */
     public array $desk = [1 => [], 2 => [], 3 => [], 4 => []];
-    public array $koloda = []; // Колода из 168 карт с учетом розданных карт и карт, добавляемых при сборе кучек карт №№1..4
+    public array $koloda = []; // Колода из 162 карт с учетом розданных карт и карт, добавляемых при сборе кучек карт №№1..4
     private array $tmpKoloda = []; // Временная колода из собранных кучек кард от 1 до 12ти с учетом SKIP-BO карт
 
     public function checkNewDesc(array $newDesk): bool

@@ -262,7 +262,7 @@ class GameSkipbo extends Game
 
         // Особенности создания конкретной игры | начало
 
-        // Число очков для победы - количество карт в стеке (30)
+        // Число очков для победы - количество карт в стеке
         $this->gameStatus->gameGoal = self::DEFAULT_STACK_LEN;
 
         foreach ($this->gameStatus->users as $userNum => $user) {
