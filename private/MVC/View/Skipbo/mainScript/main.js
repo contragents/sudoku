@@ -27,6 +27,25 @@ var UIScene = new Phaser.Class({
 
 //<?php include('globalFunctions.js.php')?>
 
+// Патч Phaser для svg без размеров
+// Вставить строго ПОСЛЕ подключения phaser.min.js, но ДО new Phaser.Game(config)
+(function () {
+    const origAddImage = Phaser.Textures.TextureManager.prototype.addImage;
+    Phaser.Textures.TextureManager.prototype.addImage = function (key, source, dataSource) {
+        if (source && source.tagName === 'IMG' && source.src && (source.src.includes('svg') || source.src.startsWith('blob:'))) {
+            const w = source.naturalWidth || source.width || 300;
+            const h = source.naturalHeight || source.height || 300;
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(source, 0, 0, w, h);
+            return this.addCanvas(key, canvas);
+        }
+        return origAddImage.call(this, key, source, dataSource);
+    };
+})();
+
 var game = new Phaser.Game(config);
 
 document.body.style.backgroundImage = screenOrient === HOR ? "url('img/back_gorizont_SB_v8.svg')" : "url('img/back2.svg')";
