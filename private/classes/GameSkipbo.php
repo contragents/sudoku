@@ -265,6 +265,8 @@ class GameSkipbo extends Game
         // Число очков для победы - количество карт в стеке
         $this->gameStatus->gameGoal = self::DEFAULT_STACK_LEN;
 
+        $this->gameStatus->initializeAnimationStacks();
+
         foreach ($this->gameStatus->users as $userNum => $user) {
             $this->gameStatus->playersCards[$userNum] = new PlayerCards();
             $this->gameStatus->playersCards[$userNum]->goalStack =

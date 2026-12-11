@@ -27,6 +27,16 @@ class GameStatusSkipbo extends GameStatus
     /** @var PlayerCards[] $playersCards массив карт игроков (карты на руках, стек, банк 4 кучки) */
     public array $playersCards = [];
 
+    /** @var array<int, array<int, array>> $animationStacks стеки анимаций для каждого игрока */
+    public array $animationStacks = [];
+
+    public function initializeAnimationStacks(): void
+    {
+        foreach (array_keys($this->users) as $numUser) {
+            $this->animationStacks[$numUser] = [];
+        }
+    }
+
     /**
      * @param int $cardNumUp 1-12, 1000
      * @param false|int $cardNumDown false, 1-12, 1000, 1001-1012
