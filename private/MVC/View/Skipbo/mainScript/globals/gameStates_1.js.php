@@ -1003,8 +1003,56 @@ var gameSubState = 'waiting';
 var queryNumber = 0;
 var lastQueryTime = 0;
 var gameOldState = '';
+var commonCallbackQueue = Promise.resolve();
+var commonCallbackProcessing = false;
+var commonCallbackPending = 0;
 
 function commonCallback(data) {
+    const animationStack = getAnimationStack(data);
+
+    if (!commonCallbackProcessing && animationStack.length === 0) {
+        applyCommonCallback(data);
+        return;
+    }
+
+    commonCallbackProcessing = true;
+    commonCallbackPending++;
+
+    commonCallbackQueue = commonCallbackQueue
+        .then(() => processCommonCallback(data))
+        .catch((error) => {
+            console.error('commonCallback queue failed', error);
+        });
+
+    commonCallbackQueue.then(() => {
+        commonCallbackPending--;
+        if (commonCallbackPending === 0) {
+            commonCallbackProcessing = false;
+        }
+    });
+}
+
+function getAnimationStack(data) {
+    if (!('desk' in data) || !('animation_stack' in data.desk)) {
+        return [];
+    }
+
+    if (!Array.isArray(data.desk.animation_stack)) {
+        throw new TypeError('animation_stack must be an array');
+    }
+
+    return data.desk.animation_stack;
+}
+
+async function processCommonCallback(data) {
+    const animationStack = getAnimationStack(data);
+
+    await animateOpponentCardStack(animationStack);
+
+    applyCommonCallback(data);
+}
+
+function applyCommonCallback(data) {
     if (('gameState' in data) && !(data.gameState in gameStates)) {
         return;
     }
