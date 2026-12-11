@@ -70,6 +70,8 @@ class GameStatusSkipbo extends GameStatus
      */
     public function openDesk(): array
     {
+        $numUser = BC::$instance->Game->numUser;
+
         // Adding players' open goal cards & bank cards
         $res = array_map(
             fn($playerCards) => [
@@ -84,10 +86,14 @@ class GameStatusSkipbo extends GameStatus
         $res['common_cards'] = $this->desk->desk;
 
         // Add cards on hand for current player
-        $res['you_hand_cards'] = $this->playersCards[BC::$instance->Game->numUser]->hand;
+        $res['you_hand_cards'] = $this->playersCards[$numUser]->hand;
 
         // Add koloda counter
         $res['koloda_counter'] = count($this->desk->koloda);
+
+        // Add and clear animation stack for current player
+        $res['animation_stack'] = $this->animationStacks[$numUser];
+        $this->animationStacks[$numUser] = [];
 
         return $res;
     }
