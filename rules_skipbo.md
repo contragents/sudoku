@@ -1,7 +1,7 @@
 # Схема правил Skipbo и сопоставление с `cards`
 
 Этот документ фиксирует правила, которые фактически реализованы в коде, и связывает их с объектом `cards` из
-[`mainScript/globals/buttonSettingsGlobal.js.php`](mainScript/globals/buttonSettingsGlobal.js.php).
+[`mainScript/globals/buttonSettingsGlobal.js.php`](private/MVC/View/Skipbo/mainScript/globals/buttonSettingsGlobal.js.php).
 
 ## Основные сущности
 
@@ -31,16 +31,16 @@
 | `1000` | `SKIPBO` / джокер | Может быть положена на пустую кучку или на обычную верхнюю карту; заменяет любое следующее число |
 | `1001` ... `1012` | Внутреннее представление джокера в общей кучке | Для проверки последовательности используется остаток от деления на `1000`; например, `1006` означает джокер, представляющий `6` |
 
-Файл [`mainScript/globalVars.js.php`](mainScript/globalVars.js.php) задаёт `SKIPBO = 1000`.
-Файл [`mainScript/globals/buttonGlobalFunctions_2.js.php`](mainScript/globals/buttonGlobalFunctions_2.js.php)
+Файл [`mainScript/globalVars.js.php`](private/MVC/View/Skipbo/mainScript/globalVars.js.php) задаёт `SKIPBO = 1000`.
+Файл [`mainScript/globals/buttonGlobalFunctions_2.js.php`](private/MVC/View/Skipbo/mainScript/globals/buttonGlobalFunctions_2.js.php)
 преобразует `1000` в имя `card_skipbo`, а значения `1001...1012` используются как изображения джокера с номером.
 
 ## Правила общей строительной кучки
 
 Код проверки находится в
-[`private/classes/GameStatusSkipbo.php`](../../../classes/GameStatusSkipbo.php), метод `checkCardOnCard()`,
+[`private/classes/GameStatusSkipbo.php`](private/classes/GameStatusSkipbo.php), метод `checkCardOnCard()`,
 а визуальная проверка повторена в
-[`mainScript/globals/dragCards.js.php`](mainScript/globals/dragCards.js.php), метод `getAvailableCommonPlaces()`.
+[`mainScript/globals/dragCards.js.php`](private/MVC/View/Skipbo/mainScript/globals/dragCards.js.php), метод `getAvailableCommonPlaces()`.
 
 1. На пустую общую кучку можно положить только `1` или `SKIPBO` (`1000`).
 2. На обычную верхнюю карту `N` можно положить карту `N + 1`.
@@ -86,7 +86,7 @@
 ## Начальная раздача и победа
 
 Фактические значения инициализации находятся в
-[`private/classes/GameSkipbo.php`](../../../classes/GameSkipbo.php), метод `gameStarted()`:
+[`private/classes/GameSkipbo.php`](private/classes/GameSkipbo.php), метод `gameStarted()`:
 
 | Параметр | Фактическое значение в коде |
 |---|---|
@@ -102,7 +102,7 @@
 
 ## Состав колоды
 
-Фактическая структура в [`private/classes/DeskSkipbo.php`](../../../classes/DeskSkipbo.php):
+Фактическая структура в [`private/classes/DeskSkipbo.php`](private/classes/DeskSkipbo.php):
 
 - `12` экземпляров каждой обычной карты `1...12` — всего `144` карты.
 - `18` карт `SKIPBO` (`1000`).
