@@ -21,6 +21,8 @@ class GameStatusSkipbo extends GameStatus
     const GOAL_CARD = 'goalCard';
     const COMMON_AREA = 'commonArea';
     const BANK_AREA = 'bankArea';
+    const WIPE = 'wipe';
+    const SHOW = 'show';
 
     private array $eventStack = []; // Стек событий с общими картами
 
@@ -121,6 +123,23 @@ class GameStatusSkipbo extends GameStatus
                         // Дораздать карты до 5ти
                         $this->fillHand($numUser);
 
+                        $this->recordAnimationInstruction(
+                            $turn->entityName,
+                            $numUser,
+                            $turn->entityNum,
+                            self::BANK_AREA,
+                            $turn->newPositionNum,
+                            $turn->entityValue
+                        );
+                        $this->recordAnimationInstruction(
+                            $turn->entityName,
+                            $numUser,
+                            $turn->entityNum,
+                            self::WIPE,
+                            null,
+                            $turn->entityValue
+                        );
+
                         return true;
                     }
 
@@ -141,6 +160,23 @@ class GameStatusSkipbo extends GameStatus
                                 $this->turnBeginTime += self::TURN_PLUS_TIME_FOR_FILL_HAND;
                                 $this->aquiringTimes[$this->turnNumber] = false;
                             }
+
+                            $this->recordAnimationInstruction(
+                                $turn->entityName,
+                                $numUser,
+                                $turn->entityNum,
+                                self::COMMON_AREA,
+                                $turn->newPositionNum,
+                                $turn->entityValue
+                            );
+                            $this->recordAnimationInstruction(
+                                $turn->entityName,
+                                $numUser,
+                                $turn->entityNum,
+                                self::WIPE,
+                                null,
+                                $turn->entityValue
+                            );
 
                             return true;
                         } else {
@@ -169,6 +205,23 @@ class GameStatusSkipbo extends GameStatus
 
                             // Убираем карту сверху из ячейки банка игрока
                             $this->delBankCard($turn->entityNum, $numUser);
+
+                            $this->recordAnimationInstruction(
+                                $turn->entityName,
+                                $numUser,
+                                $turn->entityNum,
+                                self::COMMON_AREA,
+                                $turn->newPositionNum,
+                                $turn->entityValue
+                            );
+                            $this->recordAnimationInstruction(
+                                $turn->entityName,
+                                $numUser,
+                                $turn->entityNum,
+                                self::WIPE,
+                                null,
+                                $turn->entityValue
+                            );
 
                             return true;
                         } else {
@@ -200,6 +253,27 @@ class GameStatusSkipbo extends GameStatus
                             $this->users[$numUser]->score++;
                             // todo добавить в лог, что игрок увеличил счет
 
+                            $this->recordAnimationInstruction(
+                                $turn->entityName,
+                                $numUser,
+                                null,
+                                self::COMMON_AREA,
+                                $turn->newPositionNum,
+                                $turn->entityValue
+                            );
+
+                            $nextGoalCard = end($this->playersCards[$numUser]->goalStack);
+                            if ($nextGoalCard !== false) {
+                                $this->recordAnimationInstruction(
+                                    $turn->entityName,
+                                    $numUser,
+                                    null,
+                                    self::SHOW,
+                                    null,
+                                    $nextGoalCard
+                                );
+                            }
+
                             return true;
                         } else {
                             return false;
@@ -215,6 +289,48 @@ class GameStatusSkipbo extends GameStatus
         }
 
         return false;
+    }
+
+    private function recordAnimationInstruction(
+        string $fromEntity,
+        int $numUser,
+        ?int $fromPosition,
+        string $toEntity,
+        ?int $toPosition,
+        int $cardValue
+    ): void {
+        $from = [
+            'entity' => $fromEntity,
+            'player' => $numUser,
+        ];
+        if ($fromPosition !== null) {
+            $from['position'] = $fromPosition;
+        }
+
+        $to = [
+            'entity' => $toEntity,
+        ];
+        if ($toPosition !== null) {
+            $to['position'] = $toPosition;
+        }
+
+        $instruction = [
+            'from' => $from,
+            'to' => $to,
+            'cardValue' => $cardValue,
+        ];
+
+        foreach (array_keys($this->users) as $recipientUser) {
+            if ($recipientUser === $numUser) {
+                continue;
+            }
+
+            if (!isset($this->animationStacks[$recipientUser])) {
+                $this->animationStacks[$recipientUser] = [];
+            }
+
+            $this->animationStacks[$recipientUser][] = $instruction;
+        }
     }
 
     /**
