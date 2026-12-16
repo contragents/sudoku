@@ -208,41 +208,42 @@ function getOpponentAnimationSource(instruction) {
         throw new TypeError('instruction.from must be an object');
     }
 
-    const player = getOpponentAnimationNumber(instruction.from.player, 'from.player');
+    const player = getOpponentAnimationNumber(instruction.from.player, 'from.player') + 1;
     if (!(player in coordinates)) {
-        throw new RangeError('Unknown player: ' + player);
+        throw new RangeError('Unknown player: ' + instruction.from.player);
     }
 
+    const playerCoordinates = coordinates[player];
     switch (instruction.from.entity) {
         case 'handCard': {
             const position = getOpponentAnimationNumber(instruction.from.position, 'from.position');
-            if (!(('handCard' + position) in coordinates[player])) {
+            if (!(('handCard' + position) in playerCoordinates)) {
                 throw new RangeError('Unknown hand card position: ' + position);
             }
 
             return {
-                coordinates: coordinates[player]['handCard' + position],
+                coordinates: playerCoordinates['handCard' + position],
                 width: smallCardWidth,
             };
         }
         case 'bankCard': {
             const position = getOpponentAnimationNumber(instruction.from.position, 'from.position');
-            if (!(('bankCard' + position) in coordinates[player])) {
+            if (!(('bankCard' + position) in playerCoordinates)) {
                 throw new RangeError('Unknown bank card position: ' + position);
             }
 
             return {
-                coordinates: coordinates[player]['bankCard' + position],
+                coordinates: playerCoordinates['bankCard' + position],
                 width: mediumCardWidth,
             };
         }
         case 'goalCard':
-            if (!('goalCard' in coordinates[player])) {
+            if (!('goalCard' in playerCoordinates)) {
                 throw new RangeError('Goal card coordinates are unavailable');
             }
 
             return {
-                coordinates: coordinates[player].goalCard,
+                coordinates: playerCoordinates.goalCard,
                 width: mediumCardWidth,
             };
         default:
