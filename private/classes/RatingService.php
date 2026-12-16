@@ -208,7 +208,7 @@ class RatingService
             $lostPlayers[$num]['is_winner'] = false;
         }
 
-        usort($lostPlayers, ['self', 'arComp']);
+        usort($lostPlayers, self::arComp(...));
         $resultsArray = array_merge([$winner], $lostPlayers);
 
         return $resultsArray;
