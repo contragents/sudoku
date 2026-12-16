@@ -193,6 +193,16 @@ class ORM
         return " AND $fieldName IN (" . implode(',', $values) . ') ';
     }
 
+    public static function getWhereCondition($fieldName, $cond, $value, $isRaw = false): string
+    {
+        return " ($fieldName $cond " . ($value instanceof ORM ? $value->rawExpression : ($isRaw ? $value : "'$value'")) . ') ';
+    }
+
+    public static function orWhere(string $field, string $condition, $value, bool $isRaw = false): string
+    {
+        return " OR $field $condition " . ($isRaw ? $value : "'$value'") . ' ';
+    }
+
     public static function whereIn($fieldName, array $values)
     {
         return " WHERE $fieldName IN (" . implode(',', $values) . ') ';
