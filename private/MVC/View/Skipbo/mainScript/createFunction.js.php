@@ -232,12 +232,6 @@ function () {
                 ->one()
                 ?->_mini_url ?? ''
         ?>');
-    <?php $query = AvatarModel::find()
-    ->where([AvatarModel::NOT_LOADED_FIELD => false])
-    ->where([[AvatarModel::ID_FIELD, '>=', mt_rand(1, $maxAvatarId), true]])
-    ->limit(1)
-    ->getQuery();
-    Cache::set('test_query', $query); ?>
     // Аватар текущего игрока 123
     avatars.push(BASE_IMG_URL + '/img/sudoku-coin.png');
 
