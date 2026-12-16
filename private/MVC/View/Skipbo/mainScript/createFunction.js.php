@@ -294,28 +294,12 @@ function () {
                 x: backplateContainer.x + backplateContainer.displayWidth / 2 - (mediumCardWidth / 2 + 2 * cardStep),
                 y: backplateContainer.y + backplateContainer.displayHeight / 2 - cardWidth
             };
-            /*getContainerFromSVG(
-                coordinates[player].goalCard.x,
-                coordinates[player].goalCard.y,
-                'goalCardPlayer' + player,
-                getCardImgName(player * 2),
-                {cardValue: player * 2}
-            );*/
 
             // Координаты счетчика карт над целевой картой противника
             coordinates[player].cardCounter = {
                 x: coordinates[player].goalCard.x,
                 y: backplateContainer.y + backplateContainer.displayHeight / 2 - cardWidth - mediumCardWidth * cardSideFactor + 70 / 90 * entities['cardCounterPlayer' + player].width / 2
             };
-            // Выводим счетчик карт над целевой картой противника
-            /*
-            getContainerFromSVG(
-                coordinates[player].cardCounter.x,
-                coordinates[player].cardCounter.y,
-                'cardCounterPlayer' + player,
-                winScore - (playerScores['player' + player + 'Block'].digit2 * 10 + playerScores['player' + player + 'Block'].digit3)
-            );
-             */
 
             // Выводим карты на руках противника рубашкой кверху
             for (let i = 1; i <= HAND_CARDS_NUM; i++) {

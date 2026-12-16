@@ -71,11 +71,8 @@ var gameStates = {
             gameStates.gameResults.action(data);
         },
         from_initGame: function () {
-            while (fixedContainer.length)
-                fixedContainer.pop().destroy();
             cells = [];
             newCells = [];
-            initCellsGlobal();
         },
         from_initRatingGame: function () {
             gameStates[START_GAME_STATE]['from_initGame']();
@@ -1122,7 +1119,7 @@ function applyCommonCallback(data) {
 
     if (myUserNum === false) {
         if ('yourUserNum' in data) {
-            myUserNum = data.yourUserNum;
+            myUserNum = +data.yourUserNum;
         }
     }
 
@@ -1577,7 +1574,7 @@ function logChatProcess(data) {
 function userScores(data) {
     if ("score_arr" in data) {
         for (let k in data['score_arr']) {
-            if (k == data.yourUserNum) {
+            if (+k === myUserNum) {
                 let youBlock = players.youBlock.svgObject;
 
                 if (!isUserBlockActive) {

@@ -4,108 +4,6 @@
 use classes\T;
 ?>
 
-function submitButtonFunction() {
-    if (!submitButtonActive()) {
-        return;
-    }
-
-    if (bootBoxIsOpenedGlobal()) {
-        return;
-    }
-
-    buttons.submitButton.setDisabled();
-
-    setTimeout(function () {
-        fetchGlobal(SUBMIT_SCRIPT, 'cells', cells)
-            .then((data) => {
-                if ('http_status' in data && (data['http_status'] === BAD_REQUEST || data['http_status'] === PAGE_NOT_FOUND)) {
-
-                    dialog = bootbox.alert({
-                        message: ('message' in data && data['message'] !== '')
-                            ? (data['message'] + '<br /> <?= T::S('Try sending again') ?>')
-                            : '<strong><?= T::S('Error connecting to server!') ?><br /> <?= T::S(
-                                'Try sending again'
-                            ) ?></strong>',
-                        size: 'small',
-                        className: 'modal-settings modal-profile text-white',
-                    });
-                } else {
-                    gameState = 'afterSubmit';
-
-                    if ('desk' in data) {
-                        parseDeskGlobal(data.desk);
-                    }
-
-                    if ('gameState' in data) {
-                        commonCallback(data);
-                    }
-
-                    if ('comments' in data) {
-                        lastComment = data.comments;
-                    }
-                }
-            });
-    }, 100);
-}
-
-
-function checkButtonFunction() {
-    if (!checkButtonActive()) {
-        return;
-    }
-
-    if (bootBoxIsOpenedGlobal()) {
-        return;
-    }
-
-    buttons.checkButton.setDisabled();
-
-    for (let k in container) {
-        if (container[k].getData('cellX') !== false && container[k].getData('cellY') !== false) {
-            let i = +container[k].getData('cellX');
-            let j = +container[k].getData('cellY');
-            let number = +container[k].getData('letter');
-            let addCheck = true;
-
-            if (i in sudokuChecksContainer && j in sudokuChecksContainer[i]) {
-                let tmpArr = [];
-                while (sudokuChecksContainer[i][j].length) {
-                    let gameObject = sudokuChecksContainer[i][j].pop();
-
-                    if (+(gameObject.getData('letter')) === number) {
-                        gameObject.destroy();
-                        addCheck = false;
-                    } else {
-                        tmpArr.push(gameObject);
-                    }
-                }
-
-                while (tmpArr.length) {
-                    sudokuChecksContainer[i][j].push(tmpArr.pop());
-                }
-            } else {
-                if (!(i in sudokuChecksContainer)) {
-                    sudokuChecksContainer[i] = [];
-                }
-
-                sudokuChecksContainer[i][j] = [];
-            }
-
-            if (addCheck) {
-                addCheck = !cellHasError(i, j, number);
-            }
-
-            if (addCheck) {
-                let checkNumberGameObject = getFishkaGlobal(number, 1, 1, this.game.scene.scenes[gameScene], false, 'green').disableInteractive();
-                placeErrorSudokuGlobal(checkNumberGameObject, i, j, number);
-                sudokuChecksContainer[i][j].push(checkNumberGameObject);
-            }
-        }
-    }
-
-    buttons.checkButton.setEnabled();
-}
-
 let cancelCallback = function () {
     buttons.newGameButton.svgObject.setInteractive();
 
@@ -431,22 +329,6 @@ function logButtonFunction() {
     return;
 };
 
-function makeCheckButtonInactive(dialog) {
-    dialog.addClass(CHECK_BUTTON_INACTIVE_CLASS);
-}
-
-function makeSubmitButtonInactive(dialog) {
-    dialog.addClass(SUBMIT_BUTTON_INACTIVE_CLASS);
-}
-
-function checkButtonActive() {
-    return !$('.' + CHECK_BUTTON_INACTIVE_CLASS).length;
-}
-
-function submitButtonActive() {
-    return !$('.' + SUBMIT_BUTTON_INACTIVE_CLASS).length;
-}
-
 function playersButtonFunction() {
     if (bootBoxIsOpenedGlobal()) {
         return;
@@ -700,28 +582,6 @@ function getCardImgName(cardValue) {
 }
 
 function checkHandCards(cardsObj) {
-    /*
-    let excludedCards = {};
-    let handCardsCount = 0;
-
-    for (let i = 1; i <= 5; i++) {
-        let currentCard = cards['handCard' + i].svgObject;
-        if (currentCard) {
-            handCardsCount++;
-            for (let k in cardsObj) {
-                if (currentCard.cardValue === cardsObj[k] && !(i in excludedCards)) {
-                    excludedCards[i] = currentCard.cardValue; // Карта проверена
-                }
-            }
-        }
-    }
-
-    if (Object.keys(cardsObj).length === handCardsCount && handCardsCount === Object.keys(excludedCards).length) {
-        // Все карты соответствуют - ничего не делаем
-        return;
-    }
-    */
-
     for (let pos = 1; pos <= 5; pos++) {
         if (cards['handCard' + pos].svgObject) {
             cards['handCard' + pos].svgObject.setVisible(false).destroy();
