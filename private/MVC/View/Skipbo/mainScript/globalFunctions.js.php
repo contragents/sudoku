@@ -547,15 +547,21 @@ function loadAvatarContainer(X, Y, avatarBlockName, avatarUrl = '') {
  */
 function getContainerFromSVG(X, Y, blockName, urlModifier = '', props = false) {
     function myCallback(X, Y, resourceName, blockName, props) {
+        // Проверяем, что текстура действительно загрузилась
+        if (!faserObject.textures.exists(resourceName)) {
+            console.warn('Текстура не найдена:', resourceName);
+            return;
+        }
+
         let elements = [];
         let element = faserObject.add.image(0, 0, resourceName);
-
         elements.push(element);
 
         let container = faserObject.add.container(X, Y, elements);
 
         if ('width' in entities[blockName]) {
-            container.setScale(entities[blockName].width / element.displayWidth, entities[blockName].width / element.displayWidth);
+            const scale = entities[blockName].width / element.displayWidth;
+            container.setScale(scale, scale);
         } else {
             container.setSize(element.displayWidth, element.displayHeight);
         }
@@ -566,49 +572,51 @@ function getContainerFromSVG(X, Y, blockName, urlModifier = '', props = false) {
             }
         }
 
-        // Destroying old Avatar
+        // Удаляем старый контейнер
         if (entities[blockName].svgObject) {
             entities[blockName].svgObject.setVisible(false).destroy();
             entities[blockName].svgObject = false;
         }
 
         entities[blockName].svgObject = container;
+        // Поднимаем контейнер наверх, чтобы плашки его не перекрывали
+        faserObject.children.bringToTop(container);
     }
 
     if ('preloaded' in entities[blockName] && entities[blockName].preloaded) {
         myCallback(X, Y, urlModifier ? urlModifier : entities[blockName].filename, blockName, props);
-
         return;
     }
 
     let resourceName = blockName + urlModifier + Date.now();
     let url = entities[blockName].filename + encodeURIComponent(urlModifier);
-    if (
-        url.indexOf('.svg') >= 1
-        ||
-        url.indexOf(SVG_RESOURCE_MASK) >= 1
-    ) {
-        preloaderObject.load.svg(resourceName, url,
-            {
-                ...('width' in entities[blockName] && {
-                    'width': entities[blockName].width,
-                })
-            }
-        );
+    const isSvg = url.indexOf('.svg') >= 1 || url.indexOf(SVG_RESOURCE_MASK) >= 1;
+
+    const loadConfig = {
+        ...('width' in entities[blockName] && {
+            'width': entities[blockName].width,
+        })
+    };
+
+    // 1. Сначала подписываемся на загрузку КОНКРЕТНОГО файла в активной сцене faserObject
+    const eventName = (isSvg ? 'filecomplete-svg-' : 'filecomplete-image-') + resourceName;
+    faserObject.load.once(eventName, () => {
+        myCallback(X, Y, resourceName, blockName, props);
+    });
+
+    // 2. Добавляем файл в очередь faserObject
+    if (isSvg) {
+        faserObject.load.svg(resourceName, url, loadConfig);
     } else {
-        preloaderObject.load.image(resourceName, url,
-            {
-                ...('width' in entities[blockName] && {
-                    'width': entities[blockName].width,
-                }),
-            }
-        );
+        faserObject.load.image(resourceName, url, loadConfig);
     }
 
-    preloaderObject.load.start();
-
-    preloaderObject.load.on('complete', () => myCallback(X, Y, resourceName, blockName, props));
+    // 3. Запускаем загрузчик (если он еще не запущен)
+    if (!faserObject.load.isLoading()) {
+        faserObject.load.start();
+    }
 }
+
 
 function getSVGCardBlockGlobal(X, Y, buttonName, _this, scalable = false, props = false, draggable = false, imgName = false) {
     let element = _this.add.image(0, 0, imgName ? imgName : cards[buttonName].imgName)
