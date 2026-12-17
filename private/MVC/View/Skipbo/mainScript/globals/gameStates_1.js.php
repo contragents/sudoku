@@ -1765,6 +1765,8 @@ function initPlayersBackplates(data) {
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
 
+            console.log('New nickname', String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? ''), 'New avatar', String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? ''));
+
             // todo подгружать в начале новой игры
             // Получаем никнеймы соперников
             getContainerFromSVG(
@@ -1774,7 +1776,7 @@ function initPlayersBackplates(data) {
                 String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? '')
             );
 
-            console.log('Inside initPlayersBackplates:', { data, front2ServerPlayersMap, player });
+            console.log('Inside initPlayersBackplates:', {data, front2ServerPlayersMap, player});
 
 
             // todo подгружать в начале новой игры
