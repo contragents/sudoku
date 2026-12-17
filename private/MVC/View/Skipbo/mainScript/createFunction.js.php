@@ -164,9 +164,10 @@ function () {
         backPlates[k].svgObject = getSVGCardBlockGlobal(
             backPlates[k].x,
             backPlates[k].y,
+            backPlates[k],
             k,
             this,
-            'scalable' in backPlates[k] && cards[k].scalable,
+            'scalable' in backPlates[k] && backPlates[k].scalable,
             'props' in backPlates[k] ? backPlates[k].props : false,
             'dragStartFunction' in backPlates[k]
         );
@@ -180,6 +181,7 @@ function () {
         cards[k].svgObject = getSVGCardBlockGlobal(
             cards[k].x,
             cards[k].y,
+            cards[k],
             k,
             this,
             'scalable' in cards[k] && cards[k].scalable,

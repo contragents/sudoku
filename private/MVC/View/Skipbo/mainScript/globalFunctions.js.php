@@ -610,18 +610,18 @@ function getContainerFromSVG(X, Y, blockName, urlModifier = '', props = false) {
     preloaderObject.load.on('complete', () => myCallback(X, Y, resourceName, blockName, props));
 }
 
-function getSVGCardBlockGlobal(X, Y, buttonName, _this, scalable = false, props = false, draggable = false, imgName = false) {
-    let element = _this.add.image(0, 0, imgName ? imgName : cards[buttonName].imgName)
+function getSVGCardBlockGlobal(X, Y, gameObj, buttonName, _this, scalable = false, props = false, draggable = false, imgName = false) {
+    let element = _this.add.image(0, 0, imgName ? imgName : gameObj.imgName)
         .setName(buttonName);
     if (scalable) {
         element.setScale(1, buttonHeightKoef);
-    } else if ('width' in cards[buttonName]) {
-        element.width = cards[buttonName].width;
+    } else if ('width' in gameObj) {
+        element.width = gameObj.width;
     }
 
     let container = _this.add.container(X, Y, element);
-    if ('width' in cards[buttonName]) {
-        container.setScale(cards[buttonName].width / element.displayWidth);
+    if ('width' in gameObj) {
+        container.setScale(gameObj.width / element.displayWidth);
         container.setSize(element.displayWidth, element.displayHeight);
     } else {
         container.setSize(element.displayWidth, element.displayHeight);
