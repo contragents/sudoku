@@ -242,7 +242,7 @@ class BaseController
     private function callSubController(
         string $controller,
         string $action
-    ): string {
+    ) {
         return (new $controller($action, $_REQUEST))->Run();
     }
 
