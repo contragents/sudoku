@@ -90,7 +90,7 @@ var gameStates = {
         action: function (data) {
             initNewGameVarsGlobal();
 
-            loadAvatarYou(data);
+            loadAvatarYou(data?.avatar ?? false);
 
             let under1800 = '<?= T::S('Only for players rated 1800+') ?>';
             let noRatingPlayers = '<?= T::S('Not enough 1900+ rated players online') ?>';
@@ -1131,6 +1131,7 @@ function applyCommonCallback(data) {
             for (let player in playersPositionsMap)
                 console.log(String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? ''), String(data?.players_info?.avatars?.[front2ServerPlayersMap[+player]] ?? ''));
 
+            loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
             initPlayersBackplates(data);
         }
     }
@@ -1828,14 +1829,14 @@ function initPlayersBackplates(data) {
     switchOffFrames();
 }
 
-function loadAvatarYou(data) {
-    if(!(data?.avatar ?? false)) return;
+function loadAvatarYou(avatarUrl) {
+    if(!avatarUrl) return;
 
     // Выводим аватар Игрока
     loadAvatarContainer(
         entities.avatarYou.x,
         entities.avatarYou.y,
         'avatarYou',
-        data.avatar,
+        avatarUrl,
     );
 }
