@@ -28,6 +28,7 @@ function moveCardToCommonArea(gameObject, position) {
             let gameObjectNew = getSVGCardBlockGlobal(
                 gameObject.x,
                 gameObject.y,
+                cards[cardObject],
                 cardObject,
                 faserObject,
                 false,

@@ -214,6 +214,7 @@ function () {
         cards['activeFrameYouBank' + i].svgObject = getSVGCardBlockGlobal(
             coordinates.you['bankCard' + i].x,
             coordinates.you['bankCard' + i].y,
+            cards['activeFrameYouBank' + i],
             'activeFrameYouBank' + i,
             this
         );

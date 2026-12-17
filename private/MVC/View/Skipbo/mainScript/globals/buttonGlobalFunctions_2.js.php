@@ -437,6 +437,7 @@ function checkCommonCards(commonCardsObj) {
             cards['commonCard' + pos].svgObject = getSVGCardBlockGlobal(
                 coordinates['commonArea' + pos].x,
                 coordinates['commonArea' + pos].y,
+                cards['commonCard' + pos],
                 'commonCard' + pos,
                 faserObject,
                 false,
@@ -492,6 +493,7 @@ function checkPlayerGoalCard(goalCardValue, player) {
         cards['goalCardPlayer' + player].svgObject = getSVGCardBlockGlobal(
             coordinates[player].goalCard.x,
             coordinates[player].goalCard.y,
+            cards['goalCardPlayer' + player],
             'goalCardPlayer' + player,
             faserObject,
             false,
@@ -512,6 +514,7 @@ function checkYouGoalCard(goalCardValue) {
         cards.goalCard.svgObject = getSVGCardBlockGlobal(
             coordinates.you.goalCard.x,
             coordinates.you.goalCard.y,
+            cards.goalCard,
             'goalCard',
             faserObject,
             false,
@@ -536,6 +539,7 @@ function checkPlayerBankCards(bankObj, player) {
                 getSVGCardBlockGlobal(
                     coordinates[player]['bankCard' + pos].x,
                     coordinates[player]['bankCard' + pos].y,
+                    cards['bankCard' + pos + 'Player' + player],
                     'bankCard' + pos + 'Player' + player,
                     faserObject,
                     false,
@@ -562,6 +566,7 @@ function checkYouBankCards(bankObj) {
                 getSVGCardBlockGlobal(
                     coordinates.you['bankCard' + pos].x,
                     coordinates.you['bankCard' + pos].y,
+                    cards['bankCard' + pos],
                     'bankCard' + pos,
                     faserObject,
                     false,
@@ -590,6 +595,7 @@ function checkHandCards(cardsObj) {
             cards['handCard' + pos].svgObject = getSVGCardBlockGlobal(
                 cards['handCard' + pos].x,
                 cards['handCard' + pos].y,
+                cards['handCard' + pos].
                 'handCard' + pos,
                 faserObject,
                 false,
