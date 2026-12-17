@@ -345,11 +345,8 @@ function savePlayerAvatarUrl(url, commonID) {
 }
 
 function initLotok() {
-    for (var i = 0; i < lotokCapacityY; i++) {
-        lotokCells[i] = [];
-        for (var j = 0; j < lotokCapacityX; j++)
-            lotokCells[i][j] = false;
-    }
+    // Инициализация переменных перед новой игрой;
+    myUserNum = false;
 }
 
 function lotokFindSlotXY() {

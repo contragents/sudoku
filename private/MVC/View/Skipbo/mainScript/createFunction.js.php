@@ -18,9 +18,6 @@ function () {
 
     stepX = 0; //game.config.width - ground.width; // Где начало игрового поля по X
     stepY = (screenOrient === HOR) ? 0 : topHeight; // Где начало игрового поля по Y
-    initLotok();
-
-    initCellsGlobal();
 
     for (let k in buttons) {
         if ('preCalc' in buttons[k])

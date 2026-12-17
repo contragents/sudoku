@@ -102,14 +102,6 @@ function newGameButtonFunction(ignoreDialog = false) {
     }
 };
 
-function resetButtonFunction(ignoreBootBox = false) {
-    if (ignoreBootBox === false)
-        if (bootBoxIsOpenedGlobal())
-            return;
-
-    // todo SB-8
-}
-
 function chatButtonFunction() {
     if (bootBoxIsOpenedGlobal())
         return;

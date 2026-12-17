@@ -69,9 +69,6 @@ var gameStates = {
 
             gameStates.myTurn.from_noGame(data);
             gameStates.gameResults.action(data);
-
-            // Инициализация переменных перед новой игрой;
-            myUserNum = false;
         },
         from_initGame: function () {
             cells = [];
@@ -694,8 +691,8 @@ var gameStates = {
     initGame: {
         1: 'waiting', 2: 'done',
         action: function (data) {
-            initLotok();
-            resetButtonFunction(true);
+            // Инициализация переменных перед новой игрой;
+            myUserNum = false;
         },
         message: '<?= T::S('Game selection - please wait') ?>',
         refresh: 3
@@ -736,11 +733,9 @@ var gameStates = {
             gameStates.startGame.from_initGame();
         },
         from_preMyTurn: function () {
-            resetButtonFunction(true);
             gameStates.startGame.from_initGame();
         },
         from_startGame: function () {
-            resetButtonFunction(true);
             gameStates.startGame.from_initGame();
         }
     },
