@@ -1774,6 +1774,9 @@ function initPlayersBackplates(data) {
                 String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? '')
             );
 
+            console.log('Inside initPlayersBackplates:', { data, front2ServerPlayersMap, player });
+
+
             // todo подгружать в начале новой игры
             // Выводим аватар соперника
             loadAvatarContainer(
