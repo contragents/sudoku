@@ -1120,14 +1120,15 @@ function applyCommonCallback(data) {
         commonIdHash = data.common_id_hash;
     }
 
-    if (myUserNum === false) {
+    if (myUserNum === false && data?.score_arr?.length ?? 0) {
         if ('yourUserNum' in data) {
             myUserNum = +data.yourUserNum;
 
             server2FrontPlayersMap = {};
             front2ServerPlayersMap = {};
-            for (let k in data.score_arr ?? {}) { // frontNumber = (serverPlayerNumber + myUserNum + 1) % numPlayers
-                let frontPlayerIndex = (k + myUserNum + 1) % data.score_arr.length;
+            const numPlayers = data.score_arr.length;
+            for (let k = 0; k < numPlayers; k++) { // frontNumber = (serverPlayerNumber + myUserNum) % numPlayers + 1
+                let frontPlayerIndex = (k + myUserNum) %  + 1;
                 server2FrontPlayersMap[k] = frontPlayerIndex;
                 front2ServerPlayersMap[frontPlayerIndex] = k;
             }
