@@ -245,10 +245,10 @@ function () {
 
     // Расставляем соперников по плашкам
     // todo (оформить в виде функции)
-    for (let player in playersMap) {
-        if (playersMap[player] !== YOU) {
+    for (let player in playersPositionsMap) {
+        if (playersPositionsMap[player] !== YOU) {
             let playerContainer = players['player' + player + 'Block'].svgObject;
-            let backplateContainer = cards[playersMap[player]].svgObject; // Контейнер плашки соперника
+            let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
 
             playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
             playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
@@ -258,6 +258,7 @@ function () {
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
 
+            // todo подгружать в начале новой игры
             // Получаем никнеймы соперников
             getContainerFromSVG(
                 backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
@@ -266,6 +267,7 @@ function () {
                 'Nick' + player + '🙃'
             );
 
+            // todo подгружать в начале новой игры
             // Выводим аватар соперника
             loadAvatarContainer(
                 backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
@@ -301,6 +303,7 @@ function () {
                 y: backplateContainer.y + backplateContainer.displayHeight / 2 - cardWidth - mediumCardWidth * cardSideFactor + 70 / 90 * entities['cardCounterPlayer' + player].width / 2
             };
 
+            // todo Выводить в начале новой игры для активных игроков
             // Выводим карты на руках противника рубашкой кверху
             for (let i = 1; i <= HAND_CARDS_NUM; i++) {
                 coordinates[player]['handCard' + i] = {

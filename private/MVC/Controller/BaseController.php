@@ -199,7 +199,7 @@ class BaseController
 
         if (is_callable([$this, $this->Action])) {
             $res = $this->{$this->Action}();
-            //return is_array($res) ? Response::jsonResp($res, $this->Game) : (string)$res;
+
             return $res;
         } else {
             return $this->forbiddenAction();
@@ -209,7 +209,7 @@ class BaseController
     public function payAction()
     {
         return $this->callSubController(
-            'PayController',
+            PayController::class,
             self::$Request[self::SUB_ACTION_PARAM] ?: ''
         );
     }
@@ -218,7 +218,7 @@ class BaseController
     function playersAction()
     {
         return $this->callSubController(
-            'PlayersController',
+            PlayersController::class,
             self::$Request[self::SUB_ACTION_PARAM] ?: PlayersController::DEFAULT_ACTION
         );
     }
@@ -226,7 +226,7 @@ class BaseController
     public function faqAction()
     {
         return $this->callSubController(
-            'FaqController',
+            FaqController::class,
             self::$Request[self::SUB_ACTION_PARAM] ?: FaqController::DEFAULT_ACTION
         );
     }
@@ -234,7 +234,7 @@ class BaseController
     public function statsAction()
     {
         return $this->callSubController(
-            'StatsController',
+            StatsController::class,
             self::$Request[self::SUB_ACTION_PARAM] ?: StatsController::DEFAULT_ACTION
         );
     }

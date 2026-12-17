@@ -69,6 +69,9 @@ var gameStates = {
 
             gameStates.myTurn.from_noGame(data);
             gameStates.gameResults.action(data);
+
+            // Инициализация переменных перед новой игрой;
+            myUserNum = false;
         },
         from_initGame: function () {
             cells = [];
@@ -1120,6 +1123,12 @@ function applyCommonCallback(data) {
     if (myUserNum === false) {
         if ('yourUserNum' in data) {
             myUserNum = +data.yourUserNum;
+
+            server2FrontPlayersMap = {};
+            for (let k in data.score_arr ?? {}) // frontNumber = (serverPlayerNumber + myUserNum + 1) % numPlayers
+                server2FrontPlayersMap[k] = (k + myUserNum + 1) % data.score_arr.length;
+
+            initPlayersBackplates(data);
         }
     }
 
@@ -1370,7 +1379,7 @@ function applyCommonCallback(data) {
                 }
 
                 // Refresh koloda counter
-                if('koloda_counter' in data.desk) {
+                if ('koloda_counter' in data.desk) {
                     displayScoreGlobal(data.desk.koloda_counter, 'kolodaCounterBlock');
                     players.kolodaCounterBlock.adjustPosition(data.desk.koloda_counter);
                 }
@@ -1445,7 +1454,7 @@ function applyCommonCallback(data) {
             }
 
             // Refresh koloda counter
-            if('koloda_counter' in data.desk) {
+            if ('koloda_counter' in data.desk) {
                 displayScoreGlobal(data.desk.koloda_counter, 'kolodaCounterBlock');
                 players.kolodaCounterBlock.adjustPosition(data.desk.koloda_counter);
             }
@@ -1729,4 +1738,84 @@ function freeTurnSubmitObject() {
     turnSubmitObject.isSentToServer = false;
     turnSubmitObject.isResponseReceived = false;
     turnSubmitObject.isResponseOK = false;
+}
+
+function initPlayersBackplates(data) {
+    // Расставляем соперников по плашкам
+    // todo (оформить в виде функции)
+    for (let player in playersPositionsMap) {
+        if (playersPositionsMap[player] !== YOU) {
+            let playerContainer = players['player' + player + 'Block'].svgObject;
+            let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
+
+            playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
+            playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
+            playerContainer.setAlpha(1);
+            faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
+
+            // Всем ставим 0 очков счета
+            displayScoreGlobal(0, 'player' + player + 'Block', true);
+
+            // todo подгружать в начале новой игры
+            // Получаем никнеймы соперников
+            getContainerFromSVG(
+                backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
+                backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep,
+                'nicknameBlockPlayer' + player,
+                'Nick' + player + '🙃'
+            );
+
+            // todo подгружать в начале новой игры
+            // Выводим аватар соперника
+            loadAvatarContainer(
+                backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
+                backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2,
+                'avatarPlayer' + player,
+                avatars.pop(),
+            );
+
+            coordinates[player] = {};
+
+            // Получаем подложки под банк-карты соперников
+            for (let i = 1; i <= 4; i++) {
+                coordinates[player]['bankCard' + i] = {
+                    x: backplateContainer.x - backplateContainer.displayWidth / 2 + (mediumCardWidth / 2 + 2 * cardStep) + (i - 1) * (mediumCardWidth + cardStep),
+                    y: backplateContainer.y + backplateContainer.displayHeight / 2 - mediumCardWidth
+                };
+                getContainerFromSVG(
+                    coordinates[player]['bankCard' + i].x,
+                    coordinates[player]['bankCard' + i].y,
+                    'bankAreaMediumPlayer' + player + 'Pos' + i,
+                );
+            }
+
+            // Выводим очередную целевую карту
+            coordinates[player].goalCard = {
+                x: backplateContainer.x + backplateContainer.displayWidth / 2 - (mediumCardWidth / 2 + 2 * cardStep),
+                y: backplateContainer.y + backplateContainer.displayHeight / 2 - cardWidth
+            };
+
+            // Координаты счетчика карт над целевой картой противника
+            coordinates[player].cardCounter = {
+                x: coordinates[player].goalCard.x,
+                y: backplateContainer.y + backplateContainer.displayHeight / 2 - cardWidth - mediumCardWidth * cardSideFactor + 70 / 90 * entities['cardCounterPlayer' + player].width / 2
+            };
+
+            // todo Выводить в начале новой игры для активных игроков
+            // Выводим карты на руках противника рубашкой кверху
+            for (let i = 1; i <= HAND_CARDS_NUM; i++) {
+                coordinates[player]['handCard' + i] = {
+                    x: backplateContainer.x + (i - 1) * (smallCardWidth - cardStep * 2),
+                    y: backplateContainer.y - backplateContainer.displayHeight / 6
+                };
+                getContainerFromSVG(
+                    coordinates[player]['handCard' + i].x,
+                    coordinates[player]['handCard' + i].y,
+                    'handCardPlayer' + player + 'Pos' + i,
+                );
+            }
+        }
+    }
+
+    switchOffFrames();
 }

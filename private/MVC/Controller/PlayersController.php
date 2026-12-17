@@ -326,75 +326,72 @@ class PlayersController extends BaseSubController
         );
     }
 
-    public function infoAction(): array
+    public static function infoAction(): array
     {
         // todo проверять куки на соответствие common_id
 
-        $gameId = self::$Request[BaseSubController::GAME_ID_PARAM] ?? false;
         $commonId = self::$Request[self::COMMON_ID_PARAM] ?? false;
         $res = [];
 
-        // if ($gameId && $gameId > 0 && $commonId) {
-            $gameStatus = BC::$instance->Game?->gameStatus;
+        $gameStatus = BC::$instance->Game?->gameStatus;
 
-            if ($gameStatus && is_array($gameStatus->users)) {
-                foreach ($gameStatus->users as $numUser => $user) {
-                    $res[$numUser]['common_id'] = $user->common_id ?? 0;
-                    $res[$numUser]['you'] = $res[$numUser]['common_id'] == $commonId;
+        if ($gameStatus && is_array($gameStatus->users)) {
+            foreach ($gameStatus->users as $numUser => $user) {
+                $res[$numUser]['common_id'] = $user->common_id ?? 0;
+                $res[$numUser]['you'] = $res[$numUser]['common_id'] == $commonId;
 
-                    if ($res[$numUser]['common_id'] == 0) {
-                        continue;
-                    }
+                if ($res[$numUser]['common_id'] == 0) {
+                    continue;
+                }
 
-                    $thisUser = UserModel::getOneO($res[$numUser]['common_id'], true);
+                $thisUser = UserModel::getOneO($res[$numUser]['common_id'], true);
 
-                    $res[$numUser]['nickname'] = $thisUser->_name
-                        ?: PlayerModel::getPlayerName($user);
+                $res[$numUser]['nickname'] = $thisUser->_name
+                    ?: PlayerModel::getPlayerName($user);
 
-                    $res[$numUser]['avatar_url'] = $thisUser->_avatar_url
-                        ?? PlayerModel::getAvatarUrl($thisUser->_id, true);
+                $res[$numUser]['avatar_url'] = $thisUser->_avatar_url
+                    ?? PlayerModel::getAvatarUrl($thisUser->_id, true);
 
-                    $res[$numUser]['stats_url'] = '/' . StatsController::getUrl(
-                            'viewV2',
-                            [StatsController::COMMON_ID_PARAM => $thisUser->_id]
-                        );
-
-                    $res[$numUser][UserModel::BALANCE_HIDDEN_FIELD] = ($thisUser->_is_balance_hidden ?? false);
-
-                    $balance = BalanceModel::getBalanceFormatted($thisUser->_id);
-                    $res[$numUser]['balance'] = !($thisUser->_is_balance_hidden ?? false)
-                        ? $balance
-                        : (
-                        $res[$numUser]['you']
-                            ? "**$balance**"
-                            : BalanceModel::HIDDEN_BALANCE_REPLACEMENT
-                        );
-
-                    $res[$numUser]['rating'] = CommonIdRatingModel::getRating($thisUser->_id, BC::gameName());
-                    $res[$numUser]['rating_position'] = CommonIdRatingModel::getTopByRating(
-                        $res[$numUser]['rating'],
-                        BC::gameName()
+                $res[$numUser]['stats_url'] = '/' . StatsController::getUrl(
+                        'viewV2',
+                        [StatsController::COMMON_ID_PARAM => $thisUser->_id]
                     );
 
-                    $res[$numUser]['games_played'] = RatingHistoryModel::getNumGamesPlayed(
-                        $thisUser->_id,
-                        BC::gameName()
+                $res[$numUser][UserModel::BALANCE_HIDDEN_FIELD] = ($thisUser->_is_balance_hidden ?? false);
+
+                $balance = BalanceModel::getBalanceFormatted($thisUser->_id);
+                $res[$numUser]['balance'] = !($thisUser->_is_balance_hidden ?? false)
+                    ? $balance
+                    : (
+                    $res[$numUser]['you']
+                        ? "**$balance**"
+                        : BalanceModel::HIDDEN_BALANCE_REPLACEMENT
                     );
 
-                    if ($res[$numUser]['rating_position'] <= 10) {
-                        $res[$numUser]['top_bage_url'] = 'img/prizes/top_'
-                            . ($res[$numUser]['rating_position'] <= 3 ? $res[$numUser]['rating_position'] : '10')
-                            . '.svg';
-                    }
+                $res[$numUser]['rating'] = CommonIdRatingModel::getRating($thisUser->_id, BC::gameName());
+                $res[$numUser]['rating_position'] = CommonIdRatingModel::getTopByRating(
+                    $res[$numUser]['rating'],
+                    BC::gameName()
+                );
 
-                    $achieves = AchievesModel::getCurrentAchievesByCommonId($thisUser->_id);
-                    if (!empty($achieves)) {
-                        StatsController::addTranslationsToAchieves($achieves);
-                        $res[$numUser]['achieves'] = $achieves;
-                    }
+                $res[$numUser]['games_played'] = RatingHistoryModel::getNumGamesPlayed(
+                    $thisUser->_id,
+                    BC::gameName()
+                );
+
+                if ($res[$numUser]['rating_position'] <= 10) {
+                    $res[$numUser]['top_bage_url'] = 'img/prizes/top_'
+                        . ($res[$numUser]['rating_position'] <= 3 ? $res[$numUser]['rating_position'] : '10')
+                        . '.svg';
+                }
+
+                $achieves = AchievesModel::getCurrentAchievesByCommonId($thisUser->_id);
+                if (!empty($achieves)) {
+                    StatsController::addTranslationsToAchieves($achieves);
+                    $res[$numUser]['achieves'] = $achieves;
                 }
             }
-        // }
+        }
 
         return $res;
     }

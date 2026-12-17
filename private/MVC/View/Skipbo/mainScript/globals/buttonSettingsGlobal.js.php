@@ -206,6 +206,30 @@ function handCardDragStart(handCardObject) {
     let container = cards[handCardObject].svgObject;
 }
 
+var backPlates = {
+    Center: {
+        imgName: 'back_player',
+        x: centerPlayerBackplateCenterX,
+        y: centerPlayerBackplateCenterY,
+        width: playerBackplateWidth,
+        svgObject: false,
+    },
+    Left: {
+        imgName: 'back_player',
+        x: centerPlayerBackplateCenterX - 4 * cardStep - playerBackplateWidth,
+        y: centerPlayerBackplateCenterY,
+        width: playerBackplateWidth,
+        svgObject: false,
+    },
+    Right: {
+        imgName: 'back_player',
+        x: centerPlayerBackplateCenterX + 4 * cardStep + playerBackplateWidth,
+        y: centerPlayerBackplateCenterY,
+        width: playerBackplateWidth,
+        svgObject: false,
+    },
+}
+
 var cards = {
     commonCard1: { // Общая открытая карта на столе №1
         imgName: false,
@@ -305,27 +329,6 @@ var cards = {
         svgObject: false,
         dragStartFunction: () => handCardDragStart('goalCard'),
         props: {entity: 'goalCard', cardValue: 0},
-    },
-    playerCenterBackplate: {
-        imgName: 'back_player',
-        x: centerPlayerBackplateCenterX,
-        y: centerPlayerBackplateCenterY,
-        width: playerBackplateWidth,
-        svgObject: false,
-    },
-    playerLeftBackplate: {
-        imgName: 'back_player',
-        x: centerPlayerBackplateCenterX - 4 * cardStep - playerBackplateWidth,
-        y: centerPlayerBackplateCenterY,
-        width: playerBackplateWidth,
-        svgObject: false,
-    },
-    playerRightBackplate: {
-        imgName: 'back_player',
-        x: centerPlayerBackplateCenterX + 4 * cardStep + playerBackplateWidth,
-        y: centerPlayerBackplateCenterY,
-        width: playerBackplateWidth,
-        svgObject: false,
     },
     handCard1: {
         preload: false,

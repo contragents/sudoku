@@ -5,6 +5,7 @@ namespace classes;
 
 
 use BaseController as BC;
+use PlayersController;
 
 /**
  * @property PlayerCards[] $playersCards массив карт игроков (карты на руках, стек, банк 4 кучки)
@@ -31,6 +32,9 @@ class GameStatusSkipbo extends GameStatus
 
     /** @var array<int, array<int, array>> $animationStacks стеки анимаций для каждого игрока */
     public array $animationStacks = [];
+
+    private ?array $avatars = null;
+    private ?array $nicknames = null;
 
     public function initializeAnimationStacks(): void
     {
@@ -62,6 +66,62 @@ class GameStatusSkipbo extends GameStatus
         }
 
         return false;
+    }
+
+    /*
+     https://5-5.su/sudoku/players/info?common_id=294504&queryNumber=15&lang=RU&game_id=2428173&gameState=myTurn&yandex_auth
+
+    [
+  {
+    "common_id": 294504,
+    "you": true,
+    "nickname": "Кемипо",
+    "avatar_url": "https:\/\/5-5.su\/sudoku\/\/img\/avatar\/17\/listya_16360.jpg",
+    "stats_url": "\/https:\/\/5-5.su\/sudoku\/players\/viewV2?common_id=294504",
+    "is_balance_hidden": false,
+    "balance": "0",
+    "rating": 1683,
+    "rating_position": 90,
+    "games_played": 3
+  },
+  {
+    "common_id": 21234,
+    "you": false,
+    "nickname": "хз",
+    "avatar_url": "https:\/\/5-5.su\/sudoku\/\/img\/avatar\/22\/sova_21234.jpg",
+    "stats_url": "\/https:\/\/5-5.su\/sudoku\/players\/viewV2?common_id=21234",
+    "is_balance_hidden": false,
+    "balance": "1,813",
+    "rating": 1640,
+    "rating_position": 118,
+    "games_played": 8952
+  }
+]
+    */
+    public function playersInfo(): array
+    {
+        return [
+            'avatars' => $this->avatars ?? $this->getAvatars(),
+            'nicknames' => $this->nicknames ?? $this->getNicknames(),
+        ];
+    }
+
+    private function getAvatars(): array
+    {
+        $playersInfo = PlayersController::infoAction();
+        foreach($playersInfo as $playerNum => $playerInfo) {
+            if(isset($playerInfo['nickname'])) $this->nicknames[$playerNum] = $playerInfo['nickname'];
+            if(isset($playerInfo['avatar_url'])) $this->avatars[$playerNum] = $playerInfo['avatar_url'];
+        }
+
+        return $this->avatars;
+    }
+
+    private function getNicknames(): array
+    {
+        $this->getAvatars();
+
+        return $this->nicknames;
     }
 
     /**
