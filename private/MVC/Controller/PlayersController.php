@@ -398,6 +398,8 @@ class PlayersController extends BaseSubController
             }
         }
 
+        print_r($res);
+
         return $res;
     }
 
