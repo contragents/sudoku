@@ -1128,7 +1128,7 @@ function applyCommonCallback(data) {
             front2ServerPlayersMap = {};
             const numPlayers = data.score_arr.length;
             for (let k = 0; k < numPlayers; k++) { // frontNumber = (serverPlayerNumber + myUserNum) % numPlayers + 1
-                let frontPlayerIndex = (k + myUserNum) % +1;
+                let frontPlayerIndex = (k + myUserNum) % numPlayers + 1;
                 server2FrontPlayersMap[k] = frontPlayerIndex;
                 front2ServerPlayersMap[frontPlayerIndex] = k;
             }
