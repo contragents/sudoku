@@ -14,7 +14,7 @@ class SkipboController extends BaseController
 
     public static function FB_IMG_URL(): string
     {
-        return 'https://' . Config::DOMAIN() . '/'. GameSkipbo::GAME_NAME . '/img/share/sudoku_640_360.png';
+        return 'https://' . Config::DOMAIN() . '/' . GameSkipbo::GAME_NAME . '/img/share/sudoku_640_360.png';
     }
 
     public static function SITE_NAME(): string
@@ -37,16 +37,9 @@ class SkipboController extends BaseController
 
     public function Run()
     {
-        // Load Game only for main Actions
-        if(!isset(self::$Request[self::SUB_ACTION_PARAM])) {
-            $this->Game = new GameSkipbo();
-        }
+        $this->Game = new GameSkipbo();
 
         return parent::Run();
     }
 
-    /*public function mainScriptAction()
-    {
-        include self::VIEW_PATH . 'mainScript/main.js';
-    }*/
 }
