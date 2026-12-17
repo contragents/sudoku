@@ -1750,6 +1750,9 @@ function freeTurnSubmitObject() {
 }
 
 function initPlayersBackplates(data) {
+
+    return;
+
     // Расставляем соперников по плашкам
     // todo (оформить в виде функции)
     for (let player in front2ServerPlayersMap) {
