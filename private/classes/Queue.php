@@ -214,6 +214,9 @@ class Queue
      */
     public function chooseGame(bool $isOuterCall = false): array
     {
+        error_reporting(E_ALL);
+        ini_set('display_errors', 1);
+
         $newStatus = $this->caller->updateUserStatus($this->caller->SM::STATE_CHOOSE_GAME, $this->User, true);
 
         // Нужно выдать url аватара игрока при первом запросе
