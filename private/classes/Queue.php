@@ -7,6 +7,7 @@ use BalanceModel;
 use CommonIdRatingModel;
 use PlayerModel;
 use classes\ViewHelper as VH;
+use UserModel;
 
 
 class Queue
@@ -215,12 +216,19 @@ class Queue
     {
         $newStatus = $this->caller->updateUserStatus($this->caller->SM::STATE_CHOOSE_GAME, $this->User, true);
 
+        // Нужно выдать url аватара игрока при первом запросе
+        $commonId = $this->queueUser->common_id;
+        $thisUser = UserModel::getOneO($commonId);
+        $avatarUrl = $thisUser->_avatar_url
+            ?? PlayerModel::getAvatarUrl($thisUser->_id, true);
+
         $chooseGameParams = Response::state($newStatus)
             + [
                 'gameSubState' => $this->caller->SM::SUBSTATE_CHOOSING,
                 'players' => $this->caller->onlinePlayers(),
                 'coin_players' => $this->caller->onlineCoinPlayers(),
                 'prefs' => $this->getUserPrefsArray(),
+                'avatar' => $avatarUrl,
             ];
 
         return $chooseGameParams;

@@ -34,6 +34,9 @@ function closeDialogs() {
 }
 
 function initNewGameVarsGlobal() {
+    // Инициализация переменных перед новой игрой;
+    myUserNum = false;
+
     gameLog = [];
     isInviteGameWaiting = false;
     tWaiting = 0;

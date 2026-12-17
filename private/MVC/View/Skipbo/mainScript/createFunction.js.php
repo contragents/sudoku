@@ -217,16 +217,6 @@ function () {
         );
     }
 
-    // Выводим счетчик карт над целевой картой Игрока
-    /*
-    getContainerFromSVG(
-        coordinates.you.cardCounter.x,
-        coordinates.you.cardCounter.y,
-        'cardCounterYou',
-        winScore - (playerScores['youBlock'].digit2 * 10 + playerScores['youBlock'].digit3)
-    );
-    */
-
     // сгенерим URL случайных аватаров
     let avatars = [];
     // Аатар последнего игрока (вертикальный для теста)
@@ -251,13 +241,6 @@ function () {
     // Аватар текущего игрока 123
     avatars.push(BASE_IMG_URL + '/img/sudoku-coin.png');
 
-    // Выводим аватар Игрока
-    loadAvatarContainer(
-        entities.avatarYou.x,
-        entities.avatarYou.y,
-        'avatarYou',
-        avatars.pop(),
-    );
 
     // Расставляем соперников по плашкам
     // todo (оформить в виде функции)

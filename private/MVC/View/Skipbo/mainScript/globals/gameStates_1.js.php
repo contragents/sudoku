@@ -90,6 +90,8 @@ var gameStates = {
         action: function (data) {
             initNewGameVarsGlobal();
 
+            loadAvatarYou(data);
+
             let under1800 = '<?= T::S('Only for players rated 1800+') ?>';
             let noRatingPlayers = '<?= T::S('Not enough 1900+ rated players online') ?>';
             let haveRatingPlayers = '<?= T::S('Select the minimum opponent rating') ?>';
@@ -690,10 +692,7 @@ var gameStates = {
     },
     initGame: {
         1: 'waiting', 2: 'done',
-        action: function (data) {
-            // Инициализация переменных перед новой игрой;
-            myUserNum = false;
-        },
+        action: function (data) {},
         message: '<?= T::S('Game selection - please wait') ?>',
         refresh: 3
     },
@@ -1827,4 +1826,16 @@ function initPlayersBackplates(data) {
     }
 
     switchOffFrames();
+}
+
+function loadAvatarYou(data) {
+    if(!(data?.avatar ?? false)) return;
+
+    // Выводим аватар Игрока
+    loadAvatarContainer(
+        entities.avatarYou.x,
+        entities.avatarYou.y,
+        'avatarYou',
+        data.avatar,
+    );
 }
