@@ -595,7 +595,7 @@ function checkHandCards(cardsObj) {
             cards['handCard' + pos].svgObject = getSVGCardBlockGlobal(
                 cards['handCard' + pos].x,
                 cards['handCard' + pos].y,
-                cards['handCard' + pos].
+                cards['handCard' + pos],
                 'handCard' + pos,
                 faserObject,
                 false,
