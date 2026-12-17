@@ -385,9 +385,6 @@ function playersButtonFunction() {
                     }
                 });
 
-                makeCheckButtonInactive(dialog);
-                makeSubmitButtonInactive(dialog);
-
                 buttons['playersButton']['svgObject'].setInteractive();
                 buttons['playersButton']['svgObject'].bringToTop(buttons['playersButton']['svgObject'].getByName('playersButton' + OTJAT_MODE));
             }
