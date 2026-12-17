@@ -338,6 +338,8 @@ class PlayersController extends BaseSubController
         if ($gameId && $gameId > 0 && $commonId) {
             $gameStatus = BC::$instance->Game->gameStatus;
 
+            print_r(BC::$instance);
+
             if ($gameStatus && is_array($gameStatus->users)) {
                 foreach ($gameStatus->users as $numUser => $user) {
                     $res[$numUser]['common_id'] = $user->common_id ?? 0;
@@ -395,8 +397,6 @@ class PlayersController extends BaseSubController
                     }
                 }
             }
-        } else {
-            print_r(self::$Request);
         }
 
         print_r($res);
