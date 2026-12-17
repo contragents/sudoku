@@ -204,12 +204,25 @@ function getOpponentAnimationNumber(value, name) {
     return number;
 }
 
+function getOpponentAnimationFrontPlayer(serverPlayer) {
+    const serverPlayerNumber = Number(serverPlayer);
+    if (!Number.isInteger(serverPlayerNumber) || serverPlayerNumber < 0) {
+        throw new TypeError('from.player must be a non-negative integer');
+    }
+
+    if (serverPlayerNumber in server2FrontPlayersMap) {
+        return getOpponentAnimationNumber(server2FrontPlayersMap[serverPlayerNumber], 'mapped player');
+    }
+
+    throw new RangeError('Unknown server player: ' + serverPlayerNumber);
+}
+
 function getOpponentAnimationSource(instruction) {
     if (!instruction.from || typeof instruction.from !== 'object') {
         throw new TypeError('instruction.from must be an object');
     }
 
-    const player = getOpponentAnimationNumber(instruction.from.player, 'from.player') + 1;
+    const player = getOpponentAnimationFrontPlayer(instruction.from.player);
     if (!(player in coordinates)) {
         throw new RangeError('Unknown player: ' + instruction.from.player);
     }
@@ -268,11 +281,12 @@ function getOpponentAnimationDestination(instruction) {
 
     if (instruction.to.entity === 'bankArea') {
         const position = getOpponentAnimationNumber(instruction.to.position, 'to.position');
-        if (!('bankCard' + position in coordinates.you)) {
+        const player = getOpponentAnimationFrontPlayer(instruction.from.player);
+        if (!(player in coordinates) || !(('bankCard' + position) in coordinates[player])) {
             throw new RangeError('Unknown bank area position: ' + position);
         }
 
-        return coordinates.you['bankCard' + position];
+        return coordinates[player]['bankCard' + position];
     }
 
     throw new TypeError('Unsupported animation destination: ' + instruction.to.entity);
