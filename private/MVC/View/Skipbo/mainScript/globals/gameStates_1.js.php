@@ -692,7 +692,8 @@ var gameStates = {
     },
     initGame: {
         1: 'waiting', 2: 'done',
-        action: function (data) {},
+        action: function (data) {
+        },
         message: '<?= T::S('Game selection - please wait') ?>',
         refresh: 3
     },
@@ -1747,16 +1748,18 @@ function freeTurnSubmitObject() {
 function initPlayersBackplates(data) {
     // Расставляем соперников по плашкам
     // todo (оформить в виде функции)
-    for (let player in front2ServerPlayersMap) {
-        if (playersPositionsMap[player] !== YOU) {
-            let playerContainer = players['player' + player + 'Block'].svgObject;
+    for (let player in playersPositionsMap) {
+        let playerContainer = players['player' + player + 'Block'].svgObject;
+        playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
+        playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
+        playerContainer.setAlpha(1);
+        faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
+
+        if (
+            player in front2ServerPlayersMap
+            && playersPositionsMap[player] !== YOU
+        ) {
             let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
-
-            playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
-            playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
-            playerContainer.setAlpha(1);
-            faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
-
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
 
@@ -1810,7 +1813,6 @@ function initPlayersBackplates(data) {
                 y: backplateContainer.y + backplateContainer.displayHeight / 2 - cardWidth - mediumCardWidth * cardSideFactor + 70 / 90 * entities['cardCounterPlayer' + player].width / 2
             };
 
-            // todo Выводить в начале новой игры для активных игроков
             // Выводим карты на руках противника рубашкой кверху
             for (let i = 1; i <= HAND_CARDS_NUM; i++) {
                 coordinates[player]['handCard' + i] = {
@@ -1830,7 +1832,7 @@ function initPlayersBackplates(data) {
 }
 
 function loadAvatarYou(avatarUrl) {
-    if(!avatarUrl) return;
+    if (!avatarUrl) return;
 
     // Выводим аватар Игрока
     loadAvatarContainer(
