@@ -101,8 +101,8 @@ class GameStatusSkipbo extends GameStatus
     public function playersInfo(): array
     {
         return [
-            'avatars' => $this->avatars ?? $this->getAvatars(),
-            'nicknames' => $this->nicknames ?? $this->getNicknames(),
+            'avatars' => [],//$this->avatars ?? $this->getAvatars(),
+            'nicknames' => [],//$this->nicknames ?? $this->getNicknames(),
         ];
     }
 
