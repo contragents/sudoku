@@ -156,6 +156,22 @@ function () {
     players.youBlock.svgObject.setAlpha(1);
     players.kolodaCounterBlock.svgObject.setAlpha(1);
 
+    for (let k in backPlates) {
+        if ('preload' in backPlates[k] && backPlates[k].preload === false) {
+            continue;
+        }
+
+        backPlates[k].svgObject = getSVGCardBlockGlobal(
+            backPlates[k].x,
+            backPlates[k].y,
+            k,
+            this,
+            'scalable' in backPlates[k] && cards[k].scalable,
+            'props' in backPlates[k] ? backPlates[k].props : false,
+            'dragStartFunction' in backPlates[k]
+        );
+    }
+
     for (let k in cards) {
         if ('preload' in cards[k] && cards[k].preload === false) {
             continue;
