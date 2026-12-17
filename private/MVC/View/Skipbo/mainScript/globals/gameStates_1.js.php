@@ -1120,7 +1120,7 @@ function applyCommonCallback(data) {
         commonIdHash = data.common_id_hash;
     }
 
-    if (myUserNum === false && data?.score_arr?.length ?? 0) {
+    if (myUserNum === false && (data?.score_arr?.length ?? 0)) {
         if ('yourUserNum' in data) {
             myUserNum = +data.yourUserNum;
 
