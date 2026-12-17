@@ -23,6 +23,8 @@ const SKIPBO_CARDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, SKIPBO];
 var playersPositionsMap = {1: YOU, 2: 'Left', 3: 'Center', 4: 'Right'};
 /** Маппинг северных номеров игроков на фронтэнд */
 var server2FrontPlayersMap = {};
+/** Маппинг фронт-номеров игроков на бекэнд */
+var front2ServerPlayersMap = {};
 
 playerScores = initPlayerScores();
 

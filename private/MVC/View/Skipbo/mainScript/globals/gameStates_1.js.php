@@ -1125,8 +1125,12 @@ function applyCommonCallback(data) {
             myUserNum = +data.yourUserNum;
 
             server2FrontPlayersMap = {};
-            for (let k in data.score_arr ?? {}) // frontNumber = (serverPlayerNumber + myUserNum + 1) % numPlayers
-                server2FrontPlayersMap[k] = (k + myUserNum + 1) % data.score_arr.length;
+            front2ServerPlayersMap = {};
+            for (let k in data.score_arr ?? {}) { // frontNumber = (serverPlayerNumber + myUserNum + 1) % numPlayers
+                let frontPlayerIndex = (k + myUserNum + 1) % data.score_arr.length;
+                server2FrontPlayersMap[k] = frontPlayerIndex;
+                front2ServerPlayersMap[frontPlayerIndex] = k;
+            }
 
             initPlayersBackplates(data);
         }
@@ -1762,7 +1766,7 @@ function initPlayersBackplates(data) {
                 backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
                 backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep,
                 'nicknameBlockPlayer' + player,
-                'Nick' + player + '🙃'
+                String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? '')
             );
 
             // todo подгружать в начале новой игры
@@ -1771,7 +1775,7 @@ function initPlayersBackplates(data) {
                 backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
                 backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2,
                 'avatarPlayer' + player,
-                avatars.pop(),
+                String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? '')
             );
 
             coordinates[player] = {};
