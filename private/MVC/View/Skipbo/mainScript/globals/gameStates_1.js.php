@@ -1750,6 +1750,7 @@ function initPlayersBackplates(data) {
     // todo (оформить в виде функции)
     for (let player in playersPositionsMap) {
         let playerContainer = players['player' + player + 'Block'].svgObject;
+        let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
         playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
         playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
         playerContainer.setAlpha(1);
@@ -1759,7 +1760,6 @@ function initPlayersBackplates(data) {
             player in front2ServerPlayersMap
             && playersPositionsMap[player] !== YOU
         ) {
-            let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
 
