@@ -12,6 +12,8 @@ class SkipboController extends BaseController
     const VIEW_PATH = parent::VIEW_PATH . 'Skipbo/';
     const TITLE = 'Skip-Bo';
 
+    const HEAVY_SUBACTIONS = ['info'];
+
     public static function FB_IMG_URL(): string
     {
         return 'https://' . Config::DOMAIN() . '/' . GameSkipbo::GAME_NAME . '/img/share/sudoku_640_360.png';
@@ -37,7 +39,12 @@ class SkipboController extends BaseController
 
     public function Run()
     {
-        $this->Game = new GameSkipbo();
+        if(
+            !isset(self::$Request[self::SUB_ACTION_PARAM])
+            || in_array(self::$Request[self::SUB_ACTION_PARAM], self::HEAVY_SUBACTIONS)
+        ) {
+            $this->Game = new GameSkipbo();
+        }
 
         return parent::Run();
     }
