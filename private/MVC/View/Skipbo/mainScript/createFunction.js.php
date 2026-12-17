@@ -264,6 +264,7 @@ function () {
 
     // Расставляем соперников по плашкам
     // todo (оформить в виде функции)
+    /*
     for (let player in playersPositionsMap) {
         if (playersPositionsMap[player] !== YOU) {
             let playerContainer = players['player' + player + 'Block'].svgObject;
@@ -339,6 +340,8 @@ function () {
     }
 
     switchOffFrames();
+    */
+
 
 //    <?php include('create/fishkaDragEvents.js.php')?>
 

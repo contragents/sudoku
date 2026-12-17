@@ -1750,13 +1750,9 @@ function freeTurnSubmitObject() {
 }
 
 function initPlayersBackplates(data) {
-
-    return;
-
     // Расставляем соперников по плашкам
     // todo (оформить в виде функции)
     for (let player in front2ServerPlayersMap) {
-
         if (playersPositionsMap[player] !== YOU) {
             let playerContainer = players['player' + player + 'Block'].svgObject;
             let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
