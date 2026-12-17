@@ -1749,17 +1749,19 @@ function initPlayersBackplates(data) {
     // Расставляем соперников по плашкам
     // todo (оформить в виде функции)
     for (let player in playersPositionsMap) {
-        let playerContainer = players['player' + player + 'Block'].svgObject;
-        let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
-        playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
-        playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
-        playerContainer.setAlpha(1);
-        faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
 
-        if (
-            player in front2ServerPlayersMap
-            && playersPositionsMap[player] !== YOU
-        ) {
+
+        if (playersPositionsMap[player] !== YOU) {
+            let playerContainer = players['player' + player + 'Block'].svgObject;
+            let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
+            playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
+            playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
+            playerContainer.setAlpha(1);
+            faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
+
+            // Не обрабатывать дальше игроков, которые не участвуют
+            if(!(player in front2ServerPlayersMap)) continue;
+
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
 
