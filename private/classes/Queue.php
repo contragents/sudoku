@@ -223,7 +223,7 @@ class Queue
         $commonId = $this->queueUser->common_id;
         $thisUser = UserModel::getOneO($commonId);
         $avatarUrl = $thisUser->_avatar_url
-            ?? PlayerModel::getAvatarUrl($thisUser->_id, true);
+            ?? PlayerModel::getAvatarUrl((int)$commonId, true);
 
         $chooseGameParams = Response::state($newStatus)
             + [
