@@ -326,7 +326,7 @@ class PlayersController extends BaseSubController
         );
     }
 
-    public function infoAction(): string
+    public function infoAction(): array
     {
         // todo проверять куки на соответствие common_id
 
@@ -398,10 +398,7 @@ class PlayersController extends BaseSubController
             }
         }
 
-        return json_encode(
-            $res,
-            JSON_UNESCAPED_UNICODE
-        );
+        return $res;
     }
 
     private function mergeTheIDs($encryptedMessage, $commonID, $secretKey = '')
