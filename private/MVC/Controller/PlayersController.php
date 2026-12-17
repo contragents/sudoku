@@ -334,11 +334,8 @@ class PlayersController extends BaseSubController
         $commonId = self::$Request[self::COMMON_ID_PARAM] ?? false;
         $res = [];
 
-        // SUD-9 todo переделать на классы GameStatus
-        if ($gameId && $gameId > 0 && $commonId) {
-            $gameStatus = BC::$instance->Game->gameStatus;
-
-            print_r(BC::$instance);
+        // if ($gameId && $gameId > 0 && $commonId) {
+            $gameStatus = BC::$instance->Game?->gameStatus;
 
             if ($gameStatus && is_array($gameStatus->users)) {
                 foreach ($gameStatus->users as $numUser => $user) {
@@ -397,9 +394,7 @@ class PlayersController extends BaseSubController
                     }
                 }
             }
-        }
-
-        print_r($res);
+        // }
 
         return $res;
     }
