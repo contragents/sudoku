@@ -2,8 +2,6 @@
 
 namespace classes;
 
-use classes\ViewHelper as VH;
-
 class QueueSkipbo extends Queue
 {
     const MAX_PLAYERS = 4;
@@ -11,6 +9,7 @@ class QueueSkipbo extends Queue
     const QUEUES = [
         'rating_waiters' => GameSkipbo::GAME_NAME . parent::QUEUES['rating_waiters'],
         '2players_waiters' => GameSkipbo::GAME_NAME . parent::QUEUES['2players_waiters'],
+        '4players_waiters' => GameSkipbo::GAME_NAME . parent::QUEUES['4players_waiters'],
         'inviteplayers_waiters' => GameSkipbo::GAME_NAME . parent::QUEUES['inviteplayers_waiters'],
     ];
 
