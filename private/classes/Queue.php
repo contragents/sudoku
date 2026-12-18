@@ -13,7 +13,7 @@ use UserModel;
 class Queue
 {
     const MAX_PLAYERS = 2;
-    protected static $GAME_STATUS_CLASS = GameStatus::class;
+    protected static string $GAME_STATUS_CLASS = GameStatus::class;
 
     const QUEUES = [
         'rating_waiters' => '.rating_waiters',
@@ -858,9 +858,9 @@ class Queue
         return false;
     }
 
-    private function playerWaitTooLong(): bool
+    protected function playerWaitTooLong(?string $queue = null): bool
     {
-        $userInQueueRecord = self::getUserFromQueue(static::QUEUES['2players_waiters'], $this->User);
+        $userInQueueRecord = self::getUserFromQueue($queue ?? static::QUEUES['2players_waiters'], $this->User);
 
         if (!$userInQueueRecord || !($userInQueueRecord instanceof QueueUser)) {
             return false;

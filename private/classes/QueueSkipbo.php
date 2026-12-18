@@ -5,7 +5,7 @@ namespace classes;
 class QueueSkipbo extends Queue
 {
     const MAX_PLAYERS = 4;
-    protected static $GAME_STATUS_CLASS = GameStatusSkipbo::class;
+    protected static string $GAME_STATUS_CLASS = GameStatusSkipbo::class;
     const QUEUES = [
         'rating_waiters' => GameSkipbo::GAME_NAME . parent::QUEUES['rating_waiters'],
         '2players_waiters' => GameSkipbo::GAME_NAME . parent::QUEUES['2players_waiters'],
@@ -25,6 +25,11 @@ class QueueSkipbo extends Queue
     protected function makeGame($queue, $maxNumUsers = 2, $wishRating = null): array
     {
         return parent::makeGame(4, self::MAX_PLAYERS, $wishRating);
+    }
+
+    protected function playerWaitTooLong(?string $queue = null): bool
+    {
+        return parent::playerWaitTooLong(self::QUEUES['4players_waiters']);
     }
 
 }
