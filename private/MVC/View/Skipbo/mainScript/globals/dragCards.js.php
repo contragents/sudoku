@@ -368,7 +368,10 @@ function animateOpponentFlippedCard(instruction) {
         coordinates[player]['handCard' + position].y,
         entityName
     );
-    opponentAnimationEntities.push(entityName);
+
+    // todo сделать отрисовку карт на руке рубашкой вверх при обновлении состояния стола - тогда удалять карты на руке после анимации
+    // Не удалять новые карты на руке - они не отрисовываются при обновлении стола
+    // opponentAnimationEntities.push(entityName);
 }
 
 function wipeOpponentCard(instruction) {
