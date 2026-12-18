@@ -1763,8 +1763,13 @@ function initPlayersBackplates(data) {
         if (playersPositionsMap[player] !== YOU) {
             let playerContainer = players['player' + player + 'Block'].svgObject;
             let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
-            playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
-            playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
+            if (screenOrient === VERT) {
+                playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.displayWidth / 2 - cardStep;
+                playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 2 + cardStep;
+            } else {
+                playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
+                playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
+            }
             playerContainer.setAlpha(1);
             faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
 
@@ -1778,9 +1783,16 @@ function initPlayersBackplates(data) {
 
             // todo подгружать в начале новой игры
             // Получаем никнеймы соперников
+            if (screenOrient === VERT) {
+                entities['nicknameBlockPlayer' + player].width = mediumCardWidth * 1.8;
+            }
             getContainerFromSVG(
-                backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
-                backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep,
+                screenOrient === VERT
+                    ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.displayWidth / 2 + cardStep
+                    : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
+                screenOrient === VERT
+                    ? backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 2 + cardStep
+                    : backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep,
                 'nicknameBlockPlayer' + player,
                 String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? '')
             );
@@ -1793,10 +1805,10 @@ function initPlayersBackplates(data) {
             loadAvatarContainer(
                 screenOrient === HOR
                     ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
-                    : backplateContainer.x - backplateContainer.displayWidth / 2 + mediumCardWidth,
+                    : backplateContainer.x - backplateContainer.displayWidth / 2 + mediumCardWidth * 0.75,
                 screenOrient === HOR
                     ? backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2
-                    : backplateContainer.y - backplateContainer.displayHeight / 2 + mediumCardWidth,
+                    : backplateContainer.y - mediumCardWidth * 1.25,
                 'avatarPlayer' + player,
                 String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? '')
             );
@@ -1808,7 +1820,7 @@ function initPlayersBackplates(data) {
                 coordinates[player]['bankCard' + i] = {
                     x: screenOrient === HOR
                         ? backplateContainer.x - backplateContainer.displayWidth / 2 + (mediumCardWidth / 2 + 2 * cardStep) + (i - 1) * (mediumCardWidth + cardStep)
-                        : backplateContainer.x - backplateContainer.displayWidth / 2 + mediumCardWidth / 2 + 2 * cardStep + (i - 1) * (mediumCardWidth + cardStep),
+                        : backplateContainer.x - backplateContainer.displayWidth / 2 + mediumCardWidth / 2 + cardStep + (i - 1) * (mediumCardWidth + cardStep),
                     y: screenOrient === HOR
                         ? backplateContainer.y + backplateContainer.displayHeight / 2 - mediumCardWidth
                         : backplateContainer.y + backplateContainer.displayHeight / 2 - mediumCardWidth * cardSideFactor / 2 - cardStep
@@ -1827,7 +1839,7 @@ function initPlayersBackplates(data) {
                     : backplateContainer.x + backplateContainer.displayWidth / 2 - (mediumCardWidth / 2 + 2 * cardStep),
                 y: screenOrient === HOR
                     ? backplateContainer.y + backplateContainer.displayHeight / 2 - cardWidth
-                    : backplateContainer.y - backplateContainer.displayHeight / 2 + mediumCardWidth * cardSideFactor / 2 + cardStep
+                    : backplateContainer.y - backplateContainer.displayHeight / 2 + mediumCardWidth * cardSideFactor + cardStep
             };
 
             // Координаты счетчика карт над целевой картой противника
@@ -1846,7 +1858,7 @@ function initPlayersBackplates(data) {
                         : backplateContainer.x - 2 * smallCardWidth + (i - 1) * (smallCardWidth - cardStep),
                     y: screenOrient === HOR
                         ? backplateContainer.y - backplateContainer.displayHeight / 6
-                        : backplateContainer.y - backplateContainer.displayHeight / 2 + smallCardWidth * cardSideFactor / 2 + cardStep
+                        : backplateContainer.y + backplateContainer.displayHeight * 0.05
                 };
                 getContainerFromSVG(
                     coordinates[player]['handCard' + i].x,

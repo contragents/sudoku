@@ -128,7 +128,7 @@ if (windowInnerWidth > windowInnerHeight) {
     var botXY = {x: 0, y: topHeight + gameWidth + fishkiHeight};
 
     var buttonHeight = topHeight;
-    var cardWidth = gameWidth / 12.5;
+    var cardWidth = gameWidth / 14;
     /** @var float cardSideFactor Соотношение сторон карты Высота / Ширина */
     var cardSideFactor = 1.5;
     var cardStep = cardWidth / 10;
@@ -138,7 +138,7 @@ if (windowInnerWidth > windowInnerHeight) {
     var knopkiLeftWidth = gameWidth;
     var knopkiRightWidth = gameWidth;
     var centerPlayerBackplateCenterX = gameWidth / 2;
-    var centerPlayerBackplateCenterY = topHeight + gameWidth * 0.18;
+    var centerPlayerBackplateCenterY = topHeight + gameWidth * 0.14;
     var playerBackplateWidth = gameWidth * 0.88 / 3;
 
     var kolodaCardsBlockCenterX = gameWidth / 2;

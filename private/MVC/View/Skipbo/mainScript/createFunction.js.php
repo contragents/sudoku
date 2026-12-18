@@ -120,6 +120,9 @@ function () {
     let currentLeftWidth = 0;
     for (let tbK in topLeftButtons) {
         buttons[tbK].svgObject.x = stepXTopLeftButtons + currentLeftWidth + buttons[tbK].svgObject.displayWidth / 2;
+        if (screenOrient === VERT) {
+            buttons[tbK].svgObject.y = topXY.y + topHeight * 0.40;
+        }
         currentLeftWidth += stepXTopLeftButtons + buttons[tbK].svgObject.displayWidth;
     }
 
@@ -136,6 +139,9 @@ function () {
     let currentRightWidth = 0;
     for (let tbK in topRightButtons) {
         buttons[tbK].svgObject.x = gameWidth - knopkiRightWidth + stepXTopRightButtons + currentRightWidth + buttons[tbK].svgObject.displayWidth / 2;
+        if (screenOrient === VERT) {
+            buttons[tbK].svgObject.y = topXY.y + topHeight * 0.78;
+        }
         currentRightWidth += stepXTopRightButtons + buttons[tbK].svgObject.displayWidth;
     }
 

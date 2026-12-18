@@ -219,7 +219,9 @@ var backPlates = {
         x: screenOrient === HOR
             ? centerPlayerBackplateCenterX - 4 * cardStep - playerBackplateWidth
             : centerPlayerBackplateCenterX - playerBackplateWidth - 2 * cardStep,
-        y: centerPlayerBackplateCenterY,
+        y: screenOrient === HOR
+            ? centerPlayerBackplateCenterY
+            : centerPlayerBackplateCenterY + gameWidth * 0.11,
         width: playerBackplateWidth,
         svgObject: false,
     },
@@ -228,7 +230,9 @@ var backPlates = {
         x: screenOrient === HOR
             ? centerPlayerBackplateCenterX + 4 * cardStep + playerBackplateWidth
             : centerPlayerBackplateCenterX + playerBackplateWidth + 2 * cardStep,
-        y: centerPlayerBackplateCenterY,
+        y: screenOrient === HOR
+            ? centerPlayerBackplateCenterY
+            : centerPlayerBackplateCenterY + gameWidth * 0.11,
         width: playerBackplateWidth,
         svgObject: false,
     },
@@ -1170,7 +1174,7 @@ var players = {
         filename: 'player1' + ((lang !== 'EN' && lang in SUPPORTED_LANGS) ? ('_' + lang) : ''),
         x: botXY.x + buttonStepX + buttonWidth / 2,
         y: botXY.y + botHeight * 0.75 * 0.1,
-        width: buttonWidth,
+        width: screenOrient === VERT ? buttonWidth * 0.55 : buttonWidth,
         svgObject: false,
         numbers: true,
     },
@@ -1178,7 +1182,7 @@ var players = {
         filename: 'player2' + ((lang !== 'EN' && lang in SUPPORTED_LANGS) ? ('_' + lang) : ''),
         x: botXY.x + buttonStepX + buttonWidth / 2,
         y: botXY.y + botHeight * 0.75 * (0.2 + 0.1),
-        width: buttonWidth,
+        width: screenOrient === VERT ? buttonWidth * 0.55 : buttonWidth,
         svgObject: false,
         numbers: true,
     },
@@ -1186,7 +1190,7 @@ var players = {
         filename: 'player3' + ((lang !== 'EN' && lang in SUPPORTED_LANGS) ? ('_' + lang) : ''),
         x: botXY.x + buttonStepX + buttonWidth / 2,
         y: botXY.y + botHeight * 0.75 * (0.2 + 0.1),
-        width: buttonWidth,
+        width: screenOrient === VERT ? buttonWidth * 0.55 : buttonWidth,
         svgObject: false,
         numbers: true,
     },
@@ -1194,7 +1198,7 @@ var players = {
         filename: 'player4' + ((lang !== 'EN' && lang in SUPPORTED_LANGS) ? ('_' + lang) : ''),
         x: botXY.x + buttonStepX + buttonWidth / 2,
         y: botXY.y + botHeight * 0.75 * (0.2 + 0.1),
-        width: buttonWidth,
+        width: screenOrient === VERT ? buttonWidth * 0.55 : buttonWidth,
         svgObject: false,
         numbers: true,
     },
