@@ -19,6 +19,7 @@ class GameStatusSkipbo extends GameStatus
     public ?Desk $desk = null;
     const HAND_CARD = 'handCard';
     const BANK_CARD = 'bankCard';
+    const FLIPPED_CARD = 'flippedCard';
     const GOAL_CARD = 'goalCard';
     const COMMON_AREA = 'commonArea';
     const BANK_AREA = 'bankArea';
@@ -333,6 +334,7 @@ class GameStatusSkipbo extends GameStatus
 
                             $nextGoalCard = end($this->playersCards[$numUser]->goalStack);
                             if ($nextGoalCard !== false) {
+                                // Показать следующую goal-карту
                                 $this->recordAnimationInstruction(
                                     $turn->entityName,
                                     $numUser,
@@ -340,6 +342,16 @@ class GameStatusSkipbo extends GameStatus
                                     self::SHOW,
                                     null,
                                     $nextGoalCard
+                                );
+                            } else {
+                                // Удалить последнюю goal-карт
+                                $this->recordAnimationInstruction(
+                                    $turn->entityName,
+                                    $numUser,
+                                    null,
+                                    self::WIPE,
+                                    null,
+                                    0
                                 );
                             }
 
@@ -435,11 +447,21 @@ class GameStatusSkipbo extends GameStatus
 
     public function fillHand($numUser): void
     {
-        foreach ($this->playersCards[$numUser]->hand as &$cardValue) {
+        foreach ($this->playersCards[$numUser]->hand as $position => &$cardValue) {
             if (!$cardValue) {
                 $newCard = current($this->desk->getCardsFromKoloda(1));
                 if ($newCard) {
                     $cardValue = $newCard;
+
+                    // Анимация новой розданной карты
+                    $this->recordAnimationInstruction(
+                        self::FLIPPED_CARD,
+                        $numUser,
+                        $position,
+                        self::SHOW,
+                        null,
+                        0
+                    );
                 } else {
                     // В колоде нет карт - выходим
                     return;
