@@ -216,14 +216,18 @@ var backPlates = {
     },
     Left: {
         imgName: 'back_player',
-        x: centerPlayerBackplateCenterX - 4 * cardStep - playerBackplateWidth,
+        x: screenOrient === HOR
+            ? centerPlayerBackplateCenterX - 4 * cardStep - playerBackplateWidth
+            : centerPlayerBackplateCenterX - playerBackplateWidth - 2 * cardStep,
         y: centerPlayerBackplateCenterY,
         width: playerBackplateWidth,
         svgObject: false,
     },
     Right: {
         imgName: 'back_player',
-        x: centerPlayerBackplateCenterX + 4 * cardStep + playerBackplateWidth,
+        x: screenOrient === HOR
+            ? centerPlayerBackplateCenterX + 4 * cardStep + playerBackplateWidth
+            : centerPlayerBackplateCenterX + playerBackplateWidth + 2 * cardStep,
         y: centerPlayerBackplateCenterY,
         width: playerBackplateWidth,
         svgObject: false,
@@ -1197,8 +1201,8 @@ var players = {
     goalBlock: {
         modes: [OTJAT_MODE],
         filename: 'goal_',
-        x: bankGoalBlockXCenter,
-        y: bankGoalBlockYCenter + buttonHeight / 3,
+        x: screenOrient === HOR ? bankGoalBlockXCenter : gameWidth - cardWidth,
+        y: screenOrient === HOR ? bankGoalBlockYCenter + buttonHeight / 3 : cardCommonBlockYCenter,
         width: buttonWidth,
         svgObject: [],
         preload: false,
@@ -1206,8 +1210,8 @@ var players = {
     bankBlock: {
         modes: [OTJAT_MODE],
         filename: 'bank_',
-        x: bankGoalBlockXCenter,
-        y: bankGoalBlockYCenter - buttonHeight / 3,
+        x: screenOrient === HOR ? bankGoalBlockXCenter : cardWidth,
+        y: screenOrient === HOR ? bankGoalBlockYCenter - buttonHeight / 3 : cardCommonBlockYCenter,
         width: buttonWidth,
         svgObject: [],
         preload: false,

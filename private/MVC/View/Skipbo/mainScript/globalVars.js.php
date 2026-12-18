@@ -100,6 +100,8 @@ if (windowInnerWidth > windowInnerHeight) {
     var backY = (gameHeight - 2000) * Math.random();
     var backX = (gameWidth - 2000) * Math.random();
 } else {
+    screenOrient = VERT;
+
     if (isYandexAppGlobal()) {
         propKoef = window.outerHeight / window.outerWidth;
     } else if (isIOSDevice()) {
@@ -124,6 +126,39 @@ if (windowInnerWidth > windowInnerHeight) {
     var topXY = {x: 0, y: 0};
     var fishkiXY = {x: 0, y: topHeight + gameWidth};
     var botXY = {x: 0, y: topHeight + gameWidth + fishkiHeight};
+
+    var buttonHeight = topHeight;
+    var cardWidth = gameWidth / 12.5;
+    /** @var float cardSideFactor Соотношение сторон карты Высота / Ширина */
+    var cardSideFactor = 1.5;
+    var cardStep = cardWidth / 10;
+    var smallCardWidth = cardWidth / 2;
+    var mediumCardWidth = cardWidth * 2 / 3;
+
+    var knopkiLeftWidth = gameWidth;
+    var knopkiRightWidth = gameWidth;
+    var centerPlayerBackplateCenterX = gameWidth / 2;
+    var centerPlayerBackplateCenterY = topHeight + gameWidth * 0.18;
+    var playerBackplateWidth = gameWidth * 0.88 / 3;
+
+    var kolodaCardsBlockCenterX = gameWidth / 2;
+    var kolodaCardsBlockWidth = cardWidth * 8;
+    var kolodaCardsBlockX = kolodaCardsBlockCenterX - kolodaCardsBlockWidth / 2;
+    var kolodaCardsBlockY = topHeight + gameWidth * 0.50;
+    var kolodaCardsBlockHeight = cardWidth * 1.5;
+    var timerHeight = kolodaCardsBlockHeight;
+    var timerXCenter = kolodaCardsBlockCenterX;
+    var timerYCenter = kolodaCardsBlockY - cardWidth * cardSideFactor - buttonHeight / 2;
+    var bankGoalBlockXCenter = kolodaCardsBlockCenterX;
+    var bankGoalBlockYCenter = kolodaCardsBlockY;
+    var youBlockXCenter = gameWidth / 2;
+    var youBlockYCenter = topHeight + gameWidth * 0.82;
+    var cardCommonBlockYCenter = kolodaCardsBlockY;
+    var card1CommonBlockXCenter = kolodaCardsBlockCenterX - 1.5 * (cardStep + cardWidth);
+    var handCard1CenterX = cardWidth / 2 + cardStep;
+    var handCardCenterY = topHeight + gameWidth * 0.82;
+    var bankCard4CenterX = gameWidth - cardWidth / 2 - cardStep;
+    var bankCardCenterY = handCardCenterY;
 
     var lotokX = fishkiXY.x + 30 * 2;
     var lotokY = fishkiXY.y + 20 * buttonHeightKoef * 2;
