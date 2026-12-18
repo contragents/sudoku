@@ -294,6 +294,16 @@ class GameStatusSkipbo extends GameStatus
                             $this->users[$numUser]->score++;
                             // todo добавить в лог, что игрок увеличил счет
 
+                            // Удалить верхнюю goal-карт
+                            $this->recordAnimationInstruction(
+                                $turn->entityName,
+                                $numUser,
+                                null,
+                                self::WIPE,
+                                null,
+                                $turn->entityValue
+                            );
+                            // Анимация хода гол-картой
                             $this->recordAnimationInstruction(
                                 $turn->entityName,
                                 $numUser,
