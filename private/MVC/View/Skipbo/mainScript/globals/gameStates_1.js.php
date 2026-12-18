@@ -997,7 +997,11 @@ var gameState = NO_GAME_STATE;
 var gameSubState = 'waiting';
 var queryNumber = 0;
 var lastQueryTime = 0;
+
 var gameOldState = '';
+var gameOldSubState = '';
+var activeOldUser = false;
+
 var commonCallbackQueue = Promise.resolve();
 var commonCallbackProcessing = false;
 var commonCallbackPending = 0;
@@ -1073,6 +1077,7 @@ function applyCommonCallback(data) {
 
     gameOldState = gameState;
     gameOldSubState = gameSubState;
+    activeOldUser = activeUser;
 
     if ('gameState' in data && gameState !== data.gameState) {
         gameState = data.gameState;
@@ -1137,11 +1142,15 @@ function applyCommonCallback(data) {
         }
     }
 
+    if ('activeUser' in data) {
+        activeUser = data.activeUser;
+    }
+
     if ('gameSubState' in data) {
         gameSubState = data.gameSubState;
     }
 
-    if ((gameOldState !== gameState) || (gameOldSubState !== gameSubState)) {
+    if ((gameOldState !== gameState) || (gameOldSubState !== gameSubState) || (activeOldUser !== activeUser)) {
         if ('active_users' in data && +data.active_users === 0) {
             clearTimeout(requestToServerEnabledTimeout);
             requestToServerEnabled = false;
