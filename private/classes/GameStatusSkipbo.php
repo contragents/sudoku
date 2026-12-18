@@ -193,18 +193,19 @@ class GameStatusSkipbo extends GameStatus
                             $turn->entityName,
                             $numUser,
                             $turn->entityNum,
-                            self::BANK_AREA,
-                            $turn->newPositionNum,
+                            self::WIPE,
+                            null,
                             $turn->entityValue
                         );
                         $this->recordAnimationInstruction(
                             $turn->entityName,
                             $numUser,
                             $turn->entityNum,
-                            self::WIPE,
-                            null,
+                            self::BANK_AREA,
+                            $turn->newPositionNum,
                             $turn->entityValue
                         );
+
 
                         return true;
                     }
@@ -231,18 +232,19 @@ class GameStatusSkipbo extends GameStatus
                                 $turn->entityName,
                                 $numUser,
                                 $turn->entityNum,
-                                self::COMMON_AREA,
-                                $turn->newPositionNum,
+                                self::WIPE,
+                                null,
                                 $turn->entityValue
                             );
                             $this->recordAnimationInstruction(
                                 $turn->entityName,
                                 $numUser,
                                 $turn->entityNum,
-                                self::WIPE,
-                                null,
+                                self::COMMON_AREA,
+                                $turn->newPositionNum,
                                 $turn->entityValue
                             );
+
 
                             return true;
                         } else {
@@ -276,18 +278,19 @@ class GameStatusSkipbo extends GameStatus
                                 $turn->entityName,
                                 $numUser,
                                 $turn->entityNum,
-                                self::COMMON_AREA,
-                                $turn->newPositionNum,
+                                self::WIPE,
+                                null,
                                 $turn->entityValue
                             );
                             $this->recordAnimationInstruction(
                                 $turn->entityName,
                                 $numUser,
                                 $turn->entityNum,
-                                self::WIPE,
-                                null,
+                                self::COMMON_AREA,
+                                $turn->newPositionNum,
                                 $turn->entityValue
                             );
+
 
                             return true;
                         } else {

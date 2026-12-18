@@ -341,6 +341,47 @@ async function animateOpponentGoalShow(instruction, source) {
     }
 }
 
+function wipeOpponentCard(instruction) {
+    if (!instruction.from || typeof instruction.from !== 'object') {
+        throw new TypeError('instruction.from must be an object');
+    }
+
+    const player = getOpponentAnimationFrontPlayer(instruction.from.player);
+
+    switch (instruction.from.entity) {
+        case 'handCard': {
+            const position = getOpponentAnimationNumber(instruction.from.position, 'from.position');
+            const entityName = 'handCardPlayer' + player + 'Pos' + position;
+
+            if (entities[entityName] && entities[entityName].svgObject) {
+                entities[entityName].svgObject.setVisible(false).destroy();
+                entities[entityName].svgObject = false;
+            }
+            return;
+        }
+        case 'bankCard': {
+            const position = getOpponentAnimationNumber(instruction.from.position, 'from.position');
+            const cardName = 'bankCard' + position + 'Player' + player;
+
+            if (cards[cardName] && Array.isArray(cards[cardName].svgObject) && cards[cardName].svgObject.length) {
+                cards[cardName].svgObject.pop().setVisible(false).destroy();
+            }
+            return;
+        }
+        case 'goalCard': {
+            const cardName = 'goalCardPlayer' + player;
+
+            if (cards[cardName] && cards[cardName].svgObject) {
+                cards[cardName].svgObject.setVisible(false).destroy();
+                cards[cardName].svgObject = false;
+            }
+            return;
+        }
+        default:
+            throw new TypeError('Unsupported wipe source: ' + instruction.from.entity);
+    }
+}
+
 async function animateOpponentCard(instruction) {
     if (!instruction || typeof instruction !== 'object') {
         throw new TypeError('animation instruction must be an object');
@@ -355,6 +396,7 @@ async function animateOpponentCard(instruction) {
     }
 
     if (instruction.to.entity === 'wipe') {
+        wipeOpponentCard(instruction);
         return;
     }
 
