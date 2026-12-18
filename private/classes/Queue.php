@@ -12,11 +12,13 @@ use UserModel;
 
 class Queue
 {
+    const MAX_PLAYERS = 2;
     protected static $GAME_STATUS_CLASS = GameStatus::class;
 
     const QUEUES = [
         'rating_waiters' => '.rating_waiters',
         '2players_waiters' => '.2players_waiters',
+        '4players_waiters' => '.4players_waiters',
         'inviteplayers_waiters' => '.inviteplayers_waiters',
     ];
 
@@ -293,8 +295,10 @@ class Queue
         }
 
         if ($this->playerWaitTooLong()) {
-            $bot = $this->getBotPlayer();
-            $this->storeTo2Players($bot);
+            for ($i = 1; $i < static::MAX_PLAYERS; $i++) {
+                $bot = $this->getBotPlayer();
+                $this->storeTo2Players($bot);
+            }
 
             return $this->makeGame('2');
         }
@@ -800,6 +804,23 @@ class Queue
     protected function storeTo2Players(QueueUser $queueUser): array
     {
         if (!self::addUserToQueue(static::QUEUES['2players_waiters'], $queueUser)) {
+            return $this->chooseGame();
+        }
+
+
+        $newStatus = $this->caller->updateUserStatus($this->caller->SM::STATE_INIT_GAME, $queueUser->cookie, true);
+
+        return Response::state($newStatus)
+            + [
+                'gameSubState' => self::getQueueLen(static::QUEUES["2players_waiters"]),
+                'gameWaitLimit' => $this->caller->gameWaitLimit,
+                'comments' => VH::h6(T::S('Searching for players'))
+            ];
+    }
+
+    protected function storeTo4Players(QueueUser $queueUser): array
+    {
+        if (!self::addUserToQueue(static::QUEUES['4players_waiters'], $queueUser)) {
             return $this->chooseGame();
         }
 
