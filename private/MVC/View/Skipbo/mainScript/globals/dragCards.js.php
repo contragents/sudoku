@@ -193,6 +193,8 @@ function moveCardToPosition(gameObject, coordinates = {x: 0, y: 0}) {
 }
 
 const OPPONENT_CARD_ANIMATION_DURATION = 500;
+const opponentAnimationObjects = [];
+const opponentAnimationEntities = [];
 
 function getOpponentAnimationNumber(value, name) {
     const number = Number(value);
@@ -301,16 +303,22 @@ function createOpponentAnimationCard(textureName, sourceCoordinates, width) {
     card.setSize(width, width * cardSideFactor);
     card.setDepth(1000);
     faserObject.children.bringToTop(card);
+    opponentAnimationObjects.push(card);
 
     return card;
 }
 
-function animateOpponentCardPosition(card, destination) {
+function animateOpponentCardPosition(card, destination, destinationWidth) {
+    const sourceWidth = card.list[0].displayWidth;
+    const targetScale = destinationWidth / sourceWidth;
+
     return new Promise((resolve) => {
         faserObject.tweens.add({
             targets: card,
             x: destination.x,
             y: destination.y,
+            scaleX: targetScale,
+            scaleY: targetScale,
             duration: OPPONENT_CARD_ANIMATION_DURATION,
             ease: 'Sine.easeInOut',
             onComplete: resolve,
@@ -333,13 +341,9 @@ function animateOpponentCardScale(card, scaleX) {
 async function animateOpponentGoalShow(instruction, source) {
     const card = createOpponentAnimationCard('card_back', source.coordinates, source.width);
 
-    try {
-        await animateOpponentCardScale(card, 0);
-        card.list[0].setTexture(getCardImgName(instruction.cardValue));
-        await animateOpponentCardScale(card, 1);
-    } finally {
-        card.destroy();
-    }
+    await animateOpponentCardScale(card, 0);
+    card.list[0].setTexture(getCardImgName(instruction.cardValue));
+    await animateOpponentCardScale(card, 1);
 }
 
 function animateOpponentFlippedCard(instruction) {
@@ -364,6 +368,7 @@ function animateOpponentFlippedCard(instruction) {
         coordinates[player]['handCard' + position].y,
         entityName
     );
+    opponentAnimationEntities.push(entityName);
 }
 
 function wipeOpponentCard(instruction) {
@@ -442,17 +447,16 @@ async function animateOpponentCard(instruction) {
     }
 
     const destination = getOpponentAnimationDestination(instruction);
+    const destinationWidth = instruction.to.entity === 'commonArea'
+        ? cardWidth
+        : mediumCardWidth;
     const card = createOpponentAnimationCard(
         getCardImgName(instruction.cardValue),
         source.coordinates,
         source.width
     );
 
-    try {
-        await animateOpponentCardPosition(card, destination);
-    } finally {
-        card.destroy();
-    }
+    await animateOpponentCardPosition(card, destination, destinationWidth);
 }
 
 async function animateOpponentCardStack(stack) {
@@ -460,7 +464,24 @@ async function animateOpponentCardStack(stack) {
         throw new TypeError('animation stack must be an array');
     }
 
-    for (const instruction of stack) {
-        await animateOpponentCard(instruction);
+    try {
+        for (const instruction of stack) {
+            await animateOpponentCard(instruction);
+        }
+    } finally {
+        while (opponentAnimationObjects.length) {
+            const card = opponentAnimationObjects.pop();
+            if (card && card.scene) {
+                card.setVisible(false).destroy();
+            }
+        }
+
+        while (opponentAnimationEntities.length) {
+            const entityName = opponentAnimationEntities.pop();
+            if (entities[entityName] && entities[entityName].svgObject) {
+                entities[entityName].svgObject.setVisible(false).destroy();
+                entities[entityName].svgObject = false;
+            }
+        }
     }
 }
