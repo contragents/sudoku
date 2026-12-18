@@ -157,9 +157,8 @@ class GameStatusSkipbo extends GameStatus
                         $this->playersCards[$numUser]->bank[$turn->newPositionNum][] = $turn->entityValue;
                         // Убираем карту с руки игрока..
                         $this->delHandCard($turn->entityNum, $numUser);
-                        // Дораздать карты до 5ти
-                        $this->fillHand($numUser);
 
+                        // Анимация: Удалить карту на руке
                         $this->recordAnimationInstruction(
                             $turn->entityName,
                             $numUser,
@@ -168,6 +167,7 @@ class GameStatusSkipbo extends GameStatus
                             null,
                             $turn->entityValue
                         );
+                        // Анимация: Перенос карты на новую позицию
                         $this->recordAnimationInstruction(
                             $turn->entityName,
                             $numUser,
@@ -176,6 +176,9 @@ class GameStatusSkipbo extends GameStatus
                             $turn->newPositionNum,
                             $turn->entityValue
                         );
+
+                        // Дораздать карты до 5ти
+                        $this->fillHand($numUser);
 
                         return true;
                     }
@@ -188,15 +191,6 @@ class GameStatusSkipbo extends GameStatus
 
                             // Убираем карту с руки игрока
                             $this->delHandCard($turn->entityNum, $numUser);
-
-                            // Проверим, вдруг все карты с руки потрачены - нужно дораздать 5 карт и продолжить ход
-                            if ($this->isHandEmpty($numUser)) {
-                                $this->fillHand($numUser);
-
-                                // Добавим время на ход
-                                $this->turnBeginTime += self::TURN_PLUS_TIME_FOR_FILL_HAND;
-                                $this->aquiringTimes[$this->turnNumber] = false;
-                            }
 
                             $this->recordAnimationInstruction(
                                 $turn->entityName,
@@ -215,6 +209,14 @@ class GameStatusSkipbo extends GameStatus
                                 $turn->entityValue
                             );
 
+                            // Проверим, вдруг все карты с руки потрачены - нужно дораздать 5 карт и продолжить ход
+                            if ($this->isHandEmpty($numUser)) {
+                                $this->fillHand($numUser);
+
+                                // Добавим время на ход
+                                $this->turnBeginTime += self::TURN_PLUS_TIME_FOR_FILL_HAND;
+                                $this->aquiringTimes[$this->turnNumber] = false;
+                            }
 
                             return true;
                         } else {
@@ -414,6 +416,9 @@ class GameStatusSkipbo extends GameStatus
         array_pop($this->playersCards[$numUser]->goalStack);
     }
 
+    /**
+     * Заполняет руку игрока новыми картами, выдает инструкцию по анимации появления карт на руке рубашкой вверх
+     */
     public function fillHand($numUser): void
     {
         foreach ($this->playersCards[$numUser]->hand as $position => &$cardValue) {
