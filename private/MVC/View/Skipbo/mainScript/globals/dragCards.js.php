@@ -229,6 +229,7 @@ function getOpponentAnimationSource(instruction) {
 
     const playerCoordinates = coordinates[player];
     switch (instruction.from.entity) {
+        case 'flippedCard':
         case 'handCard': {
             const position = getOpponentAnimationNumber(instruction.from.position, 'from.position');
             if (!(('handCard' + position) in playerCoordinates)) {
@@ -341,6 +342,30 @@ async function animateOpponentGoalShow(instruction, source) {
     }
 }
 
+function animateOpponentFlippedCard(instruction) {
+    if (!instruction.from || typeof instruction.from !== 'object') {
+        throw new TypeError('instruction.from must be an object');
+    }
+
+    const player = getOpponentAnimationFrontPlayer(instruction.from.player);
+    const position = getOpponentAnimationNumber(instruction.from.position, 'from.position');
+    const entityName = 'handCardPlayer' + player + 'Pos' + position;
+
+    if (!(player in coordinates) || !(('handCard' + position) in coordinates[player])) {
+        throw new RangeError('Unknown flipped card position: ' + position);
+    }
+
+    if (entities[entityName] && entities[entityName].svgObject) {
+        entities[entityName].svgObject.setVisible(false).destroy();
+    }
+
+    getContainerFromSVG(
+        coordinates[player]['handCard' + position].x,
+        coordinates[player]['handCard' + position].y,
+        entityName
+    );
+}
+
 function wipeOpponentCard(instruction) {
     if (!instruction.from || typeof instruction.from !== 'object') {
         throw new TypeError('instruction.from must be an object');
@@ -403,12 +428,17 @@ async function animateOpponentCard(instruction) {
     const source = getOpponentAnimationSource(instruction);
 
     if (instruction.to.entity === 'show') {
-        if (instruction.from.entity !== 'goalCard') {
-            throw new TypeError('show destination requires a goalCard source');
+        if (instruction.from.entity === 'goalCard') {
+            await animateOpponentGoalShow(instruction, source);
+            return;
         }
 
-        await animateOpponentGoalShow(instruction, source);
-        return;
+        if (instruction.from.entity === 'flippedCard') {
+            animateOpponentFlippedCard(instruction);
+            return;
+        }
+
+        throw new TypeError('Unsupported show source: ' + instruction.from.entity);
     }
 
     const destination = getOpponentAnimationDestination(instruction);
