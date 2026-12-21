@@ -1776,9 +1776,8 @@ function initPlayersBackplates(data) {
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
 
-            // todo подгружать в начале новой игры
             // Получаем никнеймы соперников
-            getContainerFromSVG(
+            if (screenOrient === HOR) getContainerFromSVG(
                 screenOrient === HOR
                     ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
                     : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 - cardStep * 2,
