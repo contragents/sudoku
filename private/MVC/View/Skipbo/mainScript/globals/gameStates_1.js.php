@@ -1796,10 +1796,10 @@ function initPlayersBackplates(data) {
             loadAvatarContainer(
                 screenOrient === HOR
                     ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
-                    : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2,
+                    : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 - cardStep,
                 screenOrient === HOR
                     ? backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2
-                    : backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2,
+                    : backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2 + 3,
                 'avatarPlayer' + player,
                 String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? '')
             );
@@ -1835,7 +1835,9 @@ function initPlayersBackplates(data) {
             for (let i = 1; i <= HAND_CARDS_NUM; i++) {
                 coordinates[player]['handCard' + i] = {
                     x: backplateContainer.x + (i - 1) * (smallCardWidth - cardStep * 2),
-                    y: backplateContainer.y - backplateContainer.displayHeight / 6
+                    y: screenOrient === HOR
+                        ? backplateContainer.y - backplateContainer.displayHeight / 6
+                        : backplateContainer.y - backplateContainer.displayHeight / 6 + 3
                 };
                 getContainerFromSVG(
                     coordinates[player]['handCard' + i].x,
