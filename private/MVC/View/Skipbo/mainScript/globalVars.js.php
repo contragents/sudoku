@@ -141,7 +141,7 @@ if (windowInnerWidth > windowInnerHeight) {
     var timerYCenter = centerPlayerBackplateCenterY;
 
 
-    var bankGoalBlockXCenter = gameWidth - kolodaCardsBlockX / 2;
+    var bankGoalBlockXCenter = gameWidth - playerBackplateWidth / 2 / 2;
     var bankGoalBlockYCenter = timerYCenter;
     var youBlockXCenter = buttonWidth / 2 + cardStep;
     var youBlockYCenter = gameHeight - kolodaCardsBlockHeight - cardStep * 6;
