@@ -1099,7 +1099,7 @@ var players = {
         x: youBlockXCenter,
         y: screenOrient === HOR
             ? youBlockYCenter + buttonHeight / 2
-            : youBlockYCenter + buttonHeight / 2 + cardWidth * cardSideFactor / 2,
+            : youBlockYCenter + buttonHeight / 2 + cardWidth * cardSideFactor,
         width: buttonWidth,
         svgObject: false,
         numbers: true,
