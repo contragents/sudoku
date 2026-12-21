@@ -1007,6 +1007,28 @@ var commonCallbackProcessing = false;
 var commonCallbackPending = 0;
 
 function commonCallback(data) {
+
+    if (myUserNum === false && (data?.score_arr?.length ?? 0)) {
+        if ('yourUserNum' in data) {
+            myUserNum = +data.yourUserNum;
+
+            server2FrontPlayersMap = {};
+            front2ServerPlayersMap = {};
+            const numPlayers = data.score_arr.length;
+            for (let k = 0; k < numPlayers; k++) {
+                let frontPlayerIndex = (k + myUserNum) % numPlayers + 1;
+                server2FrontPlayersMap[k] = frontPlayerIndex;
+                front2ServerPlayersMap[frontPlayerIndex] = k;
+            }
+
+            for (let player in playersPositionsMap)
+                console.log(String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? ''), String(data?.players_info?.avatars?.[front2ServerPlayersMap[+player]] ?? ''));
+
+            loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
+            initPlayersBackplates(data);
+        }
+    }
+
     const animationStack = getAnimationStack(data);
 
     if (!commonCallbackProcessing && animationStack.length === 0) {
@@ -1118,28 +1140,6 @@ function applyCommonCallback(data) {
 
     if ('common_id_hash' in data && !commonIdHash) {
         commonIdHash = data.common_id_hash;
-    }
-
-    if (myUserNum === false && (data?.score_arr?.length ?? 0)) {
-        if ('yourUserNum' in data) {
-            myUserNum = +data.yourUserNum;
-
-            server2FrontPlayersMap = {};
-            front2ServerPlayersMap = {};
-            const numPlayers = data.score_arr.length;
-            for (let k = 0; k < numPlayers; k++) { // frontNumber = (serverPlayerNumber + myUserNum) % numPlayers + 1
-                let frontPlayerIndex = (k + myUserNum) % numPlayers + 1;
-                server2FrontPlayersMap[k] = frontPlayerIndex;
-                front2ServerPlayersMap[frontPlayerIndex] = k;
-            }
-
-            console.log(server2FrontPlayersMap, front2ServerPlayersMap);
-            for (let player in playersPositionsMap)
-                console.log(String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? ''), String(data?.players_info?.avatars?.[front2ServerPlayersMap[+player]] ?? ''));
-
-            loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
-            initPlayersBackplates(data);
-        }
     }
 
     if ('activeUser' in data) {
