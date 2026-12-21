@@ -1022,7 +1022,9 @@ function commonCallback(data) {
                 front2ServerPlayersMap[frontPlayerIndex] = k;
             }
 
-            loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
+            if(screenOrient === HOR)
+                loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
+
             initPlayersBackplates(data);
         }
     }
