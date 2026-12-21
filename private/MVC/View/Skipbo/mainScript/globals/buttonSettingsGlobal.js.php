@@ -344,7 +344,9 @@ var cards = {
         preload: false,
         imgName: 'card_1',
         x: handCard1CenterX,
-        y: handCardCenterY,
+        y: screenOrient === HOR
+            ? handCardCenterY
+            : handCardCenterY + cardStep,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard1'),
@@ -354,7 +356,9 @@ var cards = {
         preload: false,
         imgName: 'card_2',
         x: handCard1CenterX + cardStep + cardWidth,
-        y: handCardCenterY,
+        y: screenOrient === HOR
+            ? handCardCenterY
+            : handCardCenterY + cardStep,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard2'),
@@ -364,7 +368,9 @@ var cards = {
         preload: false,
         imgName: 'card_5',
         x: handCard1CenterX + 2 * (cardStep + cardWidth),
-        y: handCardCenterY,
+        y: screenOrient === HOR
+            ? handCardCenterY
+            : handCardCenterY + cardStep,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard3'),
@@ -374,7 +380,9 @@ var cards = {
         preload: false,
         imgName: 'card_skipbo',
         x: handCard1CenterX + 3 * (cardStep + cardWidth),
-        y: handCardCenterY,
+        y: screenOrient === HOR
+            ? handCardCenterY
+            : handCardCenterY + cardStep,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard4'),
@@ -384,7 +392,9 @@ var cards = {
         preload: false,
         imgName: 'card_12',
         x: handCard1CenterX + 4 * (cardStep + cardWidth),
-        y: handCardCenterY,
+        y: screenOrient === HOR
+            ? handCardCenterY
+            : handCardCenterY + cardStep,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard5'),
@@ -393,56 +403,72 @@ var cards = {
     bankCard4: {
         preload: false,
         x: bankCard4CenterX,
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: [],
     },
     bankCard3: {
         preload: false,
         x: bankCard4CenterX - (cardStep + cardWidth),
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: [],
     },
     bankCard2: {
         preload: false,
         x: bankCard4CenterX - 2 * (cardStep + cardWidth),
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: [],
     },
     bankCard1: {
         preload: false,
         x: bankCard4CenterX - 3 * (cardStep + cardWidth),
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: [],
     },
     bankArea4: {
         imgName: 'card_area',
         x: bankCard4CenterX,
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: false,
     },
     bankArea3: {
         imgName: 'card_area',
         x: bankCard4CenterX - (cardStep + cardWidth),
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: false,
     },
     bankArea2: {
         imgName: 'card_area',
         x: bankCard4CenterX - 2 * (cardStep + cardWidth),
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: false,
     },
     bankArea1: {
         imgName: 'card_area',
         x: bankCard4CenterX - 3 * (cardStep + cardWidth),
-        y: bankCardCenterY,
+        y: screenOrient === HOR
+            ? bankCardCenterY
+            : bankCardCenterY - cardStep,
         width: cardWidth,
         svgObject: false,
     },
@@ -505,38 +531,6 @@ var cards = {
         width: cardWidth,
         svgObject: false,
         preload: false,
-    },
-    bankCard1Player1: {
-        preloaded: true, // изображение загружено
-        x: 1,
-        y: 1,
-        width: mediumCardWidth,
-        svgObject: [],
-        preload: false, // Не обрабатывать массово
-    },
-    bankCard2Player1: {
-        preloaded: true, // изображение загружено
-        x: 1,
-        y: 1,
-        width: mediumCardWidth,
-        svgObject: [],
-        preload: false, // Не обрабатывать массово
-    },
-    bankCard3Player1: {
-        preloaded: true, // изображение загружено
-        x: 1,
-        y: 1,
-        width: mediumCardWidth,
-        svgObject: [],
-        preload: false, // Не обрабатывать массово
-    },
-    bankCard4Player1: {
-        preloaded: true, // изображение загружено
-        x: 1,
-        y: 1,
-        width: mediumCardWidth,
-        svgObject: [],
-        preload: false, // Не обрабатывать массово
     },
     bankCard1Player2: {
         preloaded: true, // изображение загружено
@@ -634,15 +628,6 @@ var cards = {
         svgObject: [],
         preload: false, // Не обрабатывать массово
     },
-    goalCardPlayer1: {
-        preloaded: true, // изображения загружены
-        filename: 'card_back',
-        x: 1,
-        y: 1,
-        width: mediumCardWidth,
-        svgObject: false,
-        preload: false, // Не обрабатывать массово
-    },
     goalCardPlayer2: {
         preloaded: true, // изображения загружены
         filename: 'card_back',
@@ -680,16 +665,6 @@ var entities = {
         y: handCardCenterY,
         width: cardWidth * 2,
         height: cardWidth * 2,
-        svgObject: false,
-        preload: false, // Не обрабатывать массово
-    },
-    avatarPlayer1: {
-        preloaded: false, // загружать каждый раз с сервера
-        filename: AVATAR_IMPORT_SCRIPT, // ANONYM_AVATAR_URL,
-        x: 1,
-        y: 1,
-        width: mediumCardWidth * 1.7,
-        height: mediumCardWidth * 1.7,
         svgObject: false,
         preload: false, // Не обрабатывать массово
     },
@@ -766,51 +741,6 @@ var entities = {
         y: 1,
         width: mediumCardWidth,
         svgObject: false, // массив счетчиков, удалять через pop().destroy();
-        preload: false, // Не обрабатывать массово
-    },
-    handCardPlayer1Pos1: {
-        preloaded: true, // изображения загружены
-        filename: 'card_back',
-        x: 1,
-        y: 1,
-        width: smallCardWidth,
-        svgObject: false, // массив карточек, удалять через pop().destroy();
-        preload: false, // Не обрабатывать массово
-    },
-    handCardPlayer1Pos2: {
-        preloaded: true, // изображения загружены
-        filename: 'card_back',
-        x: 1,
-        y: 1,
-        width: smallCardWidth,
-        svgObject: false, // массив карточек, удалять через pop().destroy();
-        preload: false, // Не обрабатывать массово
-    },
-    handCardPlayer1Pos3: {
-        preloaded: true, // изображения загружены
-        filename: 'card_back',
-        x: 1,
-        y: 1,
-        width: smallCardWidth,
-        svgObject: false, // массив карточек, удалять через pop().destroy();
-        preload: false, // Не обрабатывать массово
-    },
-    handCardPlayer1Pos4: {
-        preloaded: true, // изображения загружены
-        filename: 'card_back',
-        x: 1,
-        y: 1,
-        width: smallCardWidth,
-        svgObject: false, // массив карточек, удалять через pop().destroy();
-        preload: false, // Не обрабатывать массово
-    },
-    handCardPlayer1Pos5: {
-        preloaded: true, // изображения загружены
-        filename: 'card_back',
-        x: 1,
-        y: 1,
-        width: smallCardWidth,
-        svgObject: false, // массив карточек, удалять через pop().destroy();
         preload: false, // Не обрабатывать массово
     },
     handCardPlayer2Pos1: {
