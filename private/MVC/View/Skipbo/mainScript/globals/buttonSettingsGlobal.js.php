@@ -66,7 +66,9 @@ var buttons = {
             filename: 'invite2',
             modes: [OTJAT_MODE, NAVEDENO_MODE, NAJATO_MODE],
             x: topXY.x + knopkiLeftWidth - buttonWidth,
-            y: topXY.y + topHeight / 2,
+            y: screenOrient === HOR
+                ? (topXY.y + topHeight) / 2
+                : (topXY.y + topHeight * 2) / 2,
             caption: 'Invite',
             width: buttonWidth / 2,
             svgObject: false,
@@ -105,7 +107,9 @@ var buttons = {
     playersButton: {
         filename: 'igroki2',
         x: botXY.x + knopkiLeftWidth - buttonWidth / 2 - buttonStepX,
-        y: (topXY.y + topHeight) / 2,
+        y: screenOrient === HOR
+            ? (topXY.y + topHeight) / 2
+            : (topXY.y + topHeight * 2) / 2,
         caption: 'players',
         width: buttonWidth / 2,
         svgObject: false,
@@ -117,7 +121,9 @@ var buttons = {
         chatButton: {
             filename: 'chat2',
             x: botXY.x + knopkiLeftWidth / 2,
-            y: (topXY.y + topHeight) / 2,
+            y: screenOrient === HOR
+                ? (topXY.y + topHeight) / 2
+                : (topXY.y + topHeight * 2) / 2,
             caption: 'chat',
             width: buttonWidth / 2,
             svgObject: false,
@@ -130,7 +136,9 @@ var buttons = {
         filename: 'log2' + ((lang !== 'EN' && lang in SUPPORTED_LANGS) ? ('_' + lang) : ''),
         modes: [OTJAT_MODE, 'Inactive', 'Navedenie', 'Najatie'],
         x: botXY.x + buttonStepX + buttonWidth / 2,
-        y: (topXY.y + topHeight) / 2,
+        y: screenOrient === HOR
+            ? (topXY.y + topHeight) / 2
+            : (topXY.y + topHeight * 2) / 2,
         caption: 'log',
         width: buttonWidth / 2,
         svgObject: false,
