@@ -90,7 +90,7 @@ var gameStates = {
         action: function (data) {
             initNewGameVarsGlobal();
 
-            loadAvatarYou(data?.avatar ?? false);
+            if (screenOrient === HOR) loadAvatarYou(data?.avatar ?? false);
 
             let under1800 = '<?= T::S('Only for players rated 1800+') ?>';
             let noRatingPlayers = '<?= T::S('Not enough 1900+ rated players online') ?>';
