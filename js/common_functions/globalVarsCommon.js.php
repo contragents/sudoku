@@ -194,21 +194,11 @@ var correctionY = -7 * 2;
 
 var screenOrient = VERT;
 
-var digitHeight = () => screenOrient === HOR
-    ? buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1)
-    : buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1) / 2;
-var digitWidth = () => screenOrient === HOR
-    ? buttonHeight * 0.23 * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1)
-    : buttonHeight * 0.23 * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1);
-var timerDigitHeight = () => screenOrient === HOR
-    ? buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1)
-    : buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1) / 2;
-var timerDigitWidth = () => screenOrient === HOR
-    ? buttonHeight * 0.4 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1)
-    : buttonHeight * 0.4 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1) / 2;
-var dvoetochWidth = () => screenOrient === HOR
-    ? buttonHeight * 0.15 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1)
-    : buttonHeight * 0.15 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1) / 2;
+var digitHeight = () => buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1);
+var digitWidth = () => buttonHeight * 0.23 * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1);
+var timerDigitHeight = () => buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1);
+var timerDigitWidth = () => buttonHeight * 0.4 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1);
+var dvoetochWidth = () => buttonHeight * 0.15 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1);
 var timerDigitStep = () => dvoetochWidth() / 2;
 
 var lotokCells = [];

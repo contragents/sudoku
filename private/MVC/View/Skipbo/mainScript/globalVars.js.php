@@ -174,3 +174,20 @@ var lotokCapacityY = 1;
     include(ROOT_DIR . '/js/common_functions/wav.js');
 }?>
 
+/** Настройки размеров цифр таймера */
+digitHeight = () => screenOrient === HOR
+    ? buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1)
+    : buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1) / 2;
+digitWidth = () => screenOrient === HOR
+    ? buttonHeight * 0.23 * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1)
+    : buttonHeight * 0.23 * 0.5 / (buttonHeightKoef < 1 ? 0.5 : 1);
+timerDigitHeight = () => screenOrient === HOR
+    ? buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1)
+    : buttonHeight * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1) / 2;
+timerDigitWidth = () => screenOrient === HOR
+    ? buttonHeight * 0.4 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1)
+    : buttonHeight * 0.4 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1) / 2;
+dvoetochWidth = () => screenOrient === HOR
+    ? buttonHeight * 0.15 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1)
+    : buttonHeight * 0.15 * 0.5 / (buttonHeightKoef < 1 ? 0.8 : 1) / 2;
+
