@@ -1022,8 +1022,7 @@ function commonCallback(data) {
                 front2ServerPlayersMap[frontPlayerIndex] = k;
             }
 
-            if(screenOrient === HOR)
-                loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
+            if (screenOrient === HOR) loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
 
             initPlayersBackplates(data);
         }
@@ -1769,7 +1768,7 @@ function initPlayersBackplates(data) {
             faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
 
             // Не обрабатывать дальше игроков, которые не участвуют
-            if(!(player in front2ServerPlayersMap)) continue;
+            if (!(player in front2ServerPlayersMap)) continue;
 
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
