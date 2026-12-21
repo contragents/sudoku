@@ -72,7 +72,6 @@ if (windowInnerWidth > windowInnerHeight) {
     var kolodaCardsBlockX = kolodaCardsBlockCenterX - kolodaCardsBlockWidth / 2; // Х-координата центрального блока
     var kolodaCardsBlockY = gameHeight / 2;
     var kolodaCardsBlockHeight = gameHeight / 4; // Высота центрального блока
-    var timerHeight = kolodaCardsBlockHeight; // Высота таймера
     var timerXCenter = kolodaCardsBlockX / 2; // Центр X блока таймера
     var timerYCenter = kolodaCardsBlockY + kolodaCardsBlockHeight / 2; // Центр Y блока таймера
     var bankGoalBlockXCenter = gameWidth - kolodaCardsBlockX / 2;
@@ -135,8 +134,6 @@ if (windowInnerWidth > windowInnerHeight) {
     var kolodaCardsBlockY = gameHeight / 2;
     /** Высота центрального блока */
     var kolodaCardsBlockHeight = gameHeight / 4;
-    /** Высота таймера */
-    var timerHeight = kolodaCardsBlockHeight / 2;
 
     /** Центр X блока таймера */
     var timerXCenter = (centerPlayerBackplateCenterX - playerBackplateWidth) / 2;
