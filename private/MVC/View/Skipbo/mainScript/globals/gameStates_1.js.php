@@ -1779,11 +1779,11 @@ function initPlayersBackplates(data) {
             // Получаем никнеймы соперников
             getContainerFromSVG(
                 screenOrient === HOR
-            ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
-                : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2,
+                    ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
+                    : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 - cardStep,
                 screenOrient === HOR
                     ? backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep
-                    : backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4,
+                    : backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 - cardStep,
                 'nicknameBlockPlayer' + player,
                 String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? '')
             );
