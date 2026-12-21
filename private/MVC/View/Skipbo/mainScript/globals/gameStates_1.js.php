@@ -1758,12 +1758,15 @@ function initPlayersBackplates(data) {
     // todo (оформить в виде функции)
     for (let player in playersPositionsMap) {
 
-
         if (playersPositionsMap[player] !== YOU) {
             let playerContainer = players['player' + player + 'Block'].svgObject;
             let backplateContainer = backPlates[playersPositionsMap[player]].svgObject; // Контейнер плашки соперника
-            playerContainer.x = backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
-            playerContainer.y = backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep;
+            playerContainer.x = screenOrient === HOR
+                ? backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep
+                : backplateContainer.x + backplateContainer.displayWidth / 2 - playerContainer.width / 2 - cardStep;
+            playerContainer.y = screenOrient === HOR
+                ? backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep
+                : backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 - cardStep * 2;
             playerContainer.setAlpha(1);
             faserObject.children.bringToTop(playerContainer); // Поднять созданный ранее контейнер
 
@@ -1773,17 +1776,15 @@ function initPlayersBackplates(data) {
             // Всем ставим 0 очков счета
             displayScoreGlobal(0, 'player' + player + 'Block', true);
 
-            console.log('New nickname', String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? ''), 'New avatar', String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? ''));
-
             // todo подгружать в начале новой игры
             // Получаем никнеймы соперников
             getContainerFromSVG(
                 screenOrient === HOR
                     ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
-                    : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 - cardStep,
+                    : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 - cardStep * 2,
                 screenOrient === HOR
                     ? backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep
-                    : backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 - cardStep,
+                    : backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 - cardStep * 2,
                 'nicknameBlockPlayer' + player,
                 String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? '')
             );
