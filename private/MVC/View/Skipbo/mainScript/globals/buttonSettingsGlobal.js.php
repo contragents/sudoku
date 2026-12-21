@@ -1162,14 +1162,6 @@ var players = {
         svgObject: false,
         numbers: true,
     },
-    player1Block: {
-        filename: 'player1' + ((lang !== 'EN' && lang in SUPPORTED_LANGS) ? ('_' + lang) : ''),
-        x: botXY.x + buttonStepX + buttonWidth / 2,
-        y: botXY.y + botHeight * 0.75 * 0.1,
-        width: buttonWidth,
-        svgObject: false,
-        numbers: true,
-    },
     player2Block: {
         filename: 'player2' + ((lang !== 'EN' && lang in SUPPORTED_LANGS) ? ('_' + lang) : ''),
         x: botXY.x + buttonStepX + buttonWidth / 2,

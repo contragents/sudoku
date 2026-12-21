@@ -55,7 +55,7 @@ if (windowInnerWidth > windowInnerHeight) {
     var topHeight = gameHeight * TOP_PERCENT;
     var buttonHeight = topHeight;
     var cardWidth = buttonWidth / 2; // Ширина карты (полного размера)
-    /** @var float cardSideFactor Соотношение сторон карты Высота / Ширина */
+    /** @var cardSideFactor Соотношение сторон карты Высота / Ширина */
     var cardSideFactor = 1.5;
     var cardStep = cardWidth / 10; // Расстояние между картами
     var smallCardWidth = cardWidth / 2; // Малая карта
@@ -85,7 +85,6 @@ if (windowInnerWidth > windowInnerHeight) {
     var bankCard4CenterX = gameWidth - cardWidth / 2 - cardStep;
     var bankCardCenterY = handCardCenterY;
 
-    // var topHeight = gameHeight * TOP_PERCENT;
     var fishkiHeight = gameHeight * FISHKI_PERCENT;
     var botHeight = gameHeight * BOTTOM_PERCENT;
     var topXY = {x: 0, y: 0};
@@ -96,10 +95,9 @@ if (windowInnerWidth > windowInnerHeight) {
     var lotokY = fishkiXY.y + 20 * 2;
     var lotokCellStep = 40 * 2;
     var lotokCellStepY = lotokCellStep;
-    var fullscreenXY = {x: gameWidth - gameHeight - fullscreenButtonSize / 2, y: fullscreenButtonSize / 2 + 16};
-    var backY = (gameHeight - 2000) * Math.random();
-    var backX = (gameWidth - 2000) * Math.random();
 } else {
+    screenOrient = VERT;
+
     if (isYandexAppGlobal()) {
         propKoef = window.outerHeight / window.outerWidth;
     } else if (isIOSDevice()) {
@@ -110,39 +108,59 @@ if (windowInnerWidth > windowInnerHeight) {
 
         propKoef = window.innerHeight / window.innerWidth;
     }
+    var gameHeight = standardVerticalHeight;
+    var gameWidth = 9 / 16 * gameHeight;
 
-    buttonHeightKoef = propKoef / (standardVerticalHeight / standardVerticalWidth);
+    var topHeight = gameHeight * TOP_PERCENT;
+    var buttonHeight = topHeight;
+    /** Ширина карты (полного размера) */
+    var cardWidth = buttonWidth / 2;
+    /** Соотношение сторон карты Высота / Ширина */
+    var cardSideFactor = 1.5;
+    var cardStep = cardWidth / 10; // Расстояние между картами
+    var smallCardWidth = cardWidth / 2; // Малая карта
+    var mediumCardWidth = cardWidth * 2 / 3; // Средняя карта
 
-    var gameWidth = standardVerticalWidth;
-    var gameHeight = (gameWidth * propKoef);
+    var knopkiLeftWidth = gameWidth; // 4 top-left buttons width
+    var knopkiRightWidth = gameWidth; // 3 top-right buttons width
+    var centerPlayerBackplateCenterX = gameWidth / 2;
+    var centerPlayerBackplateCenterY = gameHeight / 4 + 6 * cardStep;
+    var playerBackplateWidth = gameWidth / 3 * 0.9;
+    /** Ширина центрального блока - Колода, 4 карты, активная карта Игрока */
+    var kolodaCardsBlockWidth = 6 * cardWidth + 10 * cardStep;
+    var kolodaCardsBlockCenterX = gameWidth / 2;
+    var kolodaCardsBlockX = kolodaCardsBlockCenterX - kolodaCardsBlockWidth / 2; // Х-координата центрального блока
+    var kolodaCardsBlockY = gameHeight / 2;
+    /** Высота центрального блока */
+    var kolodaCardsBlockHeight = gameHeight / 4;
+    /** Высота таймера */
+    var timerHeight = kolodaCardsBlockHeight;
 
-    var knopkiWidth = gameWidth; // size of buttons block
+    /** Центр X блока таймера */
+    var timerXCenter = kolodaCardsBlockX / 2;
+    /** Центр Y блока таймера */
+    var timerYCenter = kolodaCardsBlockY + kolodaCardsBlockHeight / 2;
+    var bankGoalBlockXCenter = gameWidth - kolodaCardsBlockX / 2;
+    var bankGoalBlockYCenter = timerYCenter;
+    var youBlockXCenter = buttonWidth / 2 + cardStep;
+    var youBlockYCenter = gameHeight - kolodaCardsBlockHeight - cardStep * 6;
+    var cardCommonBlockYCenter = kolodaCardsBlockY + kolodaCardsBlockHeight / 2 + kolodaCardsBlockHeight / 6;
+    var card1CommonBlockXCenter = kolodaCardsBlockCenterX - cardStep / 2 - cardWidth - cardStep - cardWidth / 2;
+    var handCard1CenterX = cardWidth / 2 + cardStep;
+    var handCardCenterY = gameHeight - gameHeight / 8;
+    var bankCard4CenterX = gameWidth - cardWidth / 2 - cardStep;
+    var bankCardCenterY = handCardCenterY;
 
-    var topHeight = (gameHeight - gameWidth) * TOP_PERCENT;
-    var fishkiHeight = (gameHeight - gameWidth) * FISHKI_PERCENT;
-    var botHeight = (gameHeight - gameWidth) * BOTTOM_PERCENT;
+    var fishkiHeight = gameHeight * FISHKI_PERCENT;
+    var botHeight = gameHeight * BOTTOM_PERCENT;
     var topXY = {x: 0, y: 0};
-    var fishkiXY = {x: 0, y: topHeight + gameWidth};
-    var botXY = {x: 0, y: topHeight + gameWidth + fishkiHeight};
+    var fishkiXY = {x: 0, y: topHeight};
+    var botXY = {x: 0, y: topHeight + fishkiHeight};
 
     var lotokX = fishkiXY.x + 30 * 2;
-    var lotokY = fishkiXY.y + 20 * buttonHeightKoef * 2;
-
-    if (buttonHeightKoef == 1) {
-        fishkaScale = 1.2;
-        var lotokCellStep = 40 * 2;
-    } else {
-        fishkaScale = buttonHeightKoef;
-        var lotokCellStep = 40 * 2 * buttonHeightKoef;
-    }
-
-    var lotokCellStepY = lotokCellStep * buttonHeightKoef;
-    buttonStepY = buttonStepY * buttonHeightKoef;
-
-    var fullscreenXY = {x: gameWidth - fullscreenButtonSize / 2 - 8, y: gameHeight - fullscreenButtonSize / 2 - 8};
-    var backY = 100 + (gameWidth - 50) * Math.random();
-    var backX = -1 * gameWidth * Math.random();
-    var backScale = 1; // не используем, хз как работает setscale в Фазере
+    var lotokY = fishkiXY.y + 20 * 2;
+    var lotokCellStep = 40 * 2;
+    var lotokCellStepY = lotokCellStep;
 }
 
 var lotokCapacityX = 9;
