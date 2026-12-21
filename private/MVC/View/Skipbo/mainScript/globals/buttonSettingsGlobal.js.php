@@ -216,14 +216,18 @@ var backPlates = {
     },
     Left: {
         imgName: 'back_player',
-        x: centerPlayerBackplateCenterX - playerBackplateWidth / 2,
+        x: screenOrient === HOR
+            ? centerPlayerBackplateCenterX - 4 * cardStep - playerBackplateWidth
+            : centerPlayerBackplateCenterX - cardStep - playerBackplateWidth / 2,
         y: sidePlayerBackplateCenterY,
         width: playerBackplateWidth,
         svgObject: false,
     },
     Right: {
         imgName: 'back_player',
-        x: centerPlayerBackplateCenterX + playerBackplateWidth / 2,
+        x: screenOrient === HOR
+            ? centerPlayerBackplateCenterX + 4 * cardStep + playerBackplateWidth
+            : centerPlayerBackplateCenterX + cardStep + playerBackplateWidth / 2,
         y: sidePlayerBackplateCenterY,
         width: playerBackplateWidth,
         svgObject: false,
