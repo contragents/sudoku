@@ -1076,7 +1076,7 @@ var players = {
         x: cards.kolodaCard3.x,
         y: screenOrient === HOR
             ? cards.kolodaCard3.y - cardWidth * cardSideFactor / 2 - buttonHeight / 2 / 2
-            : cards.kolodaCard3.y - cardWidth * cardSideFactor / 2 - buttonHeight / 2 / 2 + 15,
+            : cards.kolodaCard3.y - cardWidth * cardSideFactor / 2 - buttonHeight / 2 / 2 + 18,
         width: cardWidth,
         svgObject: false,
         numbers: true,
