@@ -65,6 +65,7 @@ if (windowInnerWidth > windowInnerHeight) {
     var knopkiRightWidth = gameWidth / 3; // 3 top-right buttons width
     var centerPlayerBackplateCenterX = gameWidth / 2;
     var centerPlayerBackplateCenterY = gameHeight / 4 + 6 * cardStep;
+    var sidePlayerBackplateCenterY = centerPlayerBackplateCenterY;
     var playerBackplateWidth = gameWidth / 3 * 0.9;
     var kolodaCardsBlockWidth = 6 * cardWidth + 10 * cardStep;// gameWidth * 2 / 3; // Ширина центрального блока - Колода, 4 карты, активная карта Игрока
     var kolodaCardsBlockCenterX = gameWidth / 2;
@@ -125,7 +126,8 @@ if (windowInnerWidth > windowInnerHeight) {
     var knopkiRightWidth = gameWidth; // 3 top-right buttons width
     var centerPlayerBackplateCenterX = gameWidth / 2;
     var centerPlayerBackplateCenterY = gameHeight / 4 + 6 * cardStep;
-    var playerBackplateWidth = gameWidth / 3 * 0.9;
+    var playerBackplateWidth = gameWidth / 2 * 0.9;
+    var sidePlayerBackplateCenterY = centerPlayerBackplateCenterY + playerBackplateWidth / cardSideFactor;
     /** Ширина центрального блока - Колода, 4 карты, активная карта Игрока */
     var kolodaCardsBlockWidth = 6 * cardWidth + 10 * cardStep;
     var kolodaCardsBlockCenterX = gameWidth / 2;
