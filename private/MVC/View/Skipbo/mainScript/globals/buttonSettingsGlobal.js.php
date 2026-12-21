@@ -346,7 +346,7 @@ var cards = {
         x: handCard1CenterX,
         y: screenOrient === HOR
             ? handCardCenterY
-            : handCardCenterY + cardStep,
+            : handCardCenterY + cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard1'),
@@ -358,7 +358,7 @@ var cards = {
         x: handCard1CenterX + cardStep + cardWidth,
         y: screenOrient === HOR
             ? handCardCenterY
-            : handCardCenterY + cardStep,
+            : handCardCenterY + cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard2'),
@@ -370,7 +370,7 @@ var cards = {
         x: handCard1CenterX + 2 * (cardStep + cardWidth),
         y: screenOrient === HOR
             ? handCardCenterY
-            : handCardCenterY + cardStep,
+            : handCardCenterY + cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard3'),
@@ -382,7 +382,7 @@ var cards = {
         x: handCard1CenterX + 3 * (cardStep + cardWidth),
         y: screenOrient === HOR
             ? handCardCenterY
-            : handCardCenterY + cardStep,
+            : handCardCenterY + cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard4'),
@@ -394,7 +394,7 @@ var cards = {
         x: handCard1CenterX + 4 * (cardStep + cardWidth),
         y: screenOrient === HOR
             ? handCardCenterY
-            : handCardCenterY + cardStep,
+            : handCardCenterY + cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
         dragStartFunction: () => handCardDragStart('handCard5'),
@@ -405,7 +405,7 @@ var cards = {
         x: bankCard4CenterX,
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: [],
     },
@@ -414,7 +414,7 @@ var cards = {
         x: bankCard4CenterX - (cardStep + cardWidth),
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: [],
     },
@@ -423,7 +423,7 @@ var cards = {
         x: bankCard4CenterX - 2 * (cardStep + cardWidth),
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: [],
     },
@@ -432,7 +432,7 @@ var cards = {
         x: bankCard4CenterX - 3 * (cardStep + cardWidth),
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: [],
     },
@@ -441,7 +441,7 @@ var cards = {
         x: bankCard4CenterX,
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
     },
@@ -450,7 +450,7 @@ var cards = {
         x: bankCard4CenterX - (cardStep + cardWidth),
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
     },
@@ -459,7 +459,7 @@ var cards = {
         x: bankCard4CenterX - 2 * (cardStep + cardWidth),
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
     },
@@ -468,7 +468,7 @@ var cards = {
         x: bankCard4CenterX - 3 * (cardStep + cardWidth),
         y: screenOrient === HOR
             ? bankCardCenterY
-            : bankCardCenterY - cardStep,
+            : bankCardCenterY - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
     },
