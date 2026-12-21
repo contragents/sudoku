@@ -1778,8 +1778,12 @@ function initPlayersBackplates(data) {
             // todo подгружать в начале новой игры
             // Получаем никнеймы соперников
             getContainerFromSVG(
-                backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
-                backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep,
+                screenOrient === HOR
+            ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
+                : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2,
+                screenOrient === HOR
+                    ? backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4 + cardStep
+                    : backplateContainer.y - backplateContainer.displayHeight / 2 + playerContainer.displayHeight / 4,
                 'nicknameBlockPlayer' + player,
                 String(data?.players_info?.nicknames?.[front2ServerPlayersMap[player]] ?? '')
             );
@@ -1790,8 +1794,12 @@ function initPlayersBackplates(data) {
             // todo подгружать в начале новой игры
             // Выводим аватар соперника
             loadAvatarContainer(
-                backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep,
-                backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2,
+                screenOrient === HOR
+                    ? backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2 + cardStep
+                    : backplateContainer.x - backplateContainer.displayWidth / 2 + playerContainer.width / 2,
+                screenOrient === HOR
+                    ? backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2
+                    : backplateContainer.y - backplateContainer.displayHeight / 6 - smallCardWidth * cardSideFactor / 2 + entities['avatarPlayer' + player].height / 2,
                 'avatarPlayer' + player,
                 String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? '')
             );
