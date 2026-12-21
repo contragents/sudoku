@@ -66,9 +66,7 @@ var buttons = {
             filename: 'invite2',
             modes: [OTJAT_MODE, NAVEDENO_MODE, NAJATO_MODE],
             x: topXY.x + knopkiLeftWidth - buttonWidth,
-            y: screenOrient === HOR
-                ? (topXY.y + topHeight) / 2
-                : (topXY.y + topHeight * 2) / 2,
+            y: topXY.y + topHeight / 2,
             caption: 'Invite',
             width: buttonWidth / 2,
             svgObject: false,
