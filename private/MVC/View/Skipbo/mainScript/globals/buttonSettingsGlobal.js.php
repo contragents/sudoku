@@ -1074,7 +1074,9 @@ var players = {
         //modes: [ALARM_MODE], // Почемуто глючит с одним режимом
         filename: 'koloda_counter',
         x: cards.kolodaCard3.x,
-        y: cards.kolodaCard3.y - cardWidth * cardSideFactor / 2 - buttonHeight / 2 / 2,
+        y: screenOrient === HOR
+            ? cards.kolodaCard3.y - cardWidth * cardSideFactor / 2 - buttonHeight / 2 / 2
+            : cards.kolodaCard3.y - cardWidth * cardSideFactor / 2,
         width: cardWidth,
         svgObject: false,
         numbers: true,
