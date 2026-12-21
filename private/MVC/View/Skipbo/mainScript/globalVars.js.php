@@ -118,7 +118,7 @@ if (windowInnerWidth > windowInnerHeight) {
     /** Соотношение сторон карты Высота / Ширина */
     var cardSideFactor = 1.5;
     var cardStep = cardWidth / 10; // Расстояние между картами
-    var smallCardWidth = cardWidth / 2 / 1.35; // Малая карта
+    var smallCardWidth = cardWidth / 2 / 1.42; // Малая карта
     var mediumCardWidth = cardWidth * 2 / 3 / 1.35; // Средняя карта
 
     var knopkiLeftWidth = gameWidth; // 4 top-left buttons width
