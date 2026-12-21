@@ -1021,9 +1021,6 @@ function commonCallback(data) {
                 front2ServerPlayersMap[frontPlayerIndex] = k;
             }
 
-            for (let player in playersPositionsMap)
-                console.log(String(data?.players_info?.avatars?.[front2ServerPlayersMap[player]] ?? ''), String(data?.players_info?.avatars?.[front2ServerPlayersMap[+player]] ?? ''));
-
             loadAvatarYou(data?.players_info?.avatars?.[myUserNum] ?? false);
             initPlayersBackplates(data);
         }
