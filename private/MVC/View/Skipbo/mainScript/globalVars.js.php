@@ -127,7 +127,7 @@ if (windowInnerWidth > windowInnerHeight) {
     var centerPlayerBackplateCenterX = gameWidth / 2;
     var centerPlayerBackplateCenterY = gameHeight / 4 + 6 * cardStep;
     var playerBackplateWidth = gameWidth / 2 * 0.9;
-    var sidePlayerBackplateCenterY = centerPlayerBackplateCenterY + playerBackplateWidth / cardSideFactor;
+    var sidePlayerBackplateCenterY = centerPlayerBackplateCenterY + playerBackplateWidth / cardSideFactor + cardStep;
     /** Ширина центрального блока - Колода, 4 карты, активная карта Игрока */
     var kolodaCardsBlockWidth = 6 * cardWidth + 10 * cardStep;
     var kolodaCardsBlockCenterX = gameWidth / 2;
