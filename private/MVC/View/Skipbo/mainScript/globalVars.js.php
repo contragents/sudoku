@@ -136,10 +136,10 @@ if (windowInnerWidth > windowInnerHeight) {
     /** Высота центрального блока */
     var kolodaCardsBlockHeight = gameHeight / 4;
     /** Высота таймера */
-    var timerHeight = kolodaCardsBlockHeight;
+    var timerHeight = kolodaCardsBlockHeight / 2;
 
     /** Центр X блока таймера */
-    var timerXCenter = (centerPlayerBackplateCenterX - playerBackplateWidth - cardStep) / 2;
+    var timerXCenter = (centerPlayerBackplateCenterX - playerBackplateWidth) / 2;
     /** Центр Y блока таймера */
     var timerYCenter = centerPlayerBackplateCenterY;
 
