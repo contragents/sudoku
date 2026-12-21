@@ -1008,6 +1008,7 @@ var commonCallbackPending = 0;
 
 function commonCallback(data) {
 
+    // Определить номер игрока и составить массивы соответствия бекэнд-фронтэнд номеров игроков. Если еще не заполнено..
     if (myUserNum === false && (data?.score_arr?.length ?? 0)) {
         if ('yourUserNum' in data) {
             myUserNum = +data.yourUserNum;
